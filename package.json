@@ -1,0 +1,30 @@
+{
+  "name": "couchchaos",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host",
+    "typecheck": "tsc --noEmit",
+    "assets:placeholders": "node scripts/assets/placeholders.mjs",
+    "assets:check": "node scripts/assets/check.mjs",
+    "assets:fit": "node scripts/assets/fit.mjs",
+    "assets:docs": "node scripts/assets/docs.mjs",
+    "assets:mark": "node scripts/assets/mark.mjs"
+  },
+  "dependencies": {
+    "@fontsource/baloo-2": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "preact": "^11.3.0",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "@types/qrcode": "^1.5.6",
+    "pngjs": "^7.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}
