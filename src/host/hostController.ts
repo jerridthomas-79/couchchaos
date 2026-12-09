@@ -2,8 +2,10 @@ import { openRoom, type ConnStatus, type Transport } from '../net';
 import {
   MAX_PLAYERS, MIN_PLAYERS, PROTOCOL_VERSION, SEAT_HOLD_MS,
   type HelloMsg, type JoinError, type JoinMsg, type LeaveMsg, type PlayerPublic, type PresenceMeta,
-  type RoomSettings, type RoomState, type StartMsg,
+  type InputMsg, type RoomSettings, type RoomState, type StartMsg, type VipMsg,
 } from '../net/protocol';
+import { GameEngine } from '../game/engine';
+import type { GameState } from '../game/types';
 import { AVATARS } from '../content/avatars';
 import { checkName } from '../lib/nameFilter';
 import { generateRoomCode } from '../lib/roomCode';
@@ -36,6 +38,7 @@ export class HostController {
   private keepalive: number | undefined;
   private unsubs: (() => void)[] = [];
   private closed = false;
+  readonly engine: GameEngine;
 
   constructor() {
     const settings = { ...DEFAULT_SETTINGS, ...(loadHostSettings<Partial<RoomSettings>>() ?? {}) };
@@ -43,7 +46,12 @@ export class HostController {
       status: 'opening',
       conn: 'connecting',
       justJoined: [],
-      room: { v: PROTOCOL_VERSION, seq: 0, code: '', phase: 'lobby', players: [], settings },
+      room: { v: PROTOCOL_VERSION, seq: 0, code: '', phase: 'lobby', players: [], settings, game: null },
+    });
+    this.engine = new GameEngine({
+      players: () => this.room.players,
+      settings: () => this.room.settings,
+      commit: (game, players) => this.commitGame(game, players),
     });
   }
 
@@ -90,6 +98,8 @@ export class HostController {
       t.on('join', (m) => this.onJoin(m)),
       t.on('start', (m) => this.onStart(m)),
       t.on('leave', (m) => this.onLeave(m)),
+      t.on('input', (m) => this.onInput(m)),
+      t.on('vip', (m) => this.onVip(m)),
       t.onPresence((list) => this.onPresence(list)),
     );
   }
@@ -140,7 +150,24 @@ export class HostController {
     const p = this.player(playerId);
     if (!p?.vip || this.room.phase !== 'lobby') return;
     if (this.room.players.length < MIN_PLAYERS) return;
-    this.setRoom({ ...this.room, phase: 'starting' });
+    this.setRoom({ ...this.room, phase: 'game' });
+    this.engine.start();
+  }
+
+  private onInput(m: InputMsg) {
+    if (this.room.phase === 'game' && this.player(m.playerId)) this.engine.input(m);
+  }
+
+  private onVip({ playerId, action }: VipMsg) {
+    if (!this.player(playerId)?.vip || this.room.phase !== 'game') return;
+    if (this.room.game?.step !== 'finale') return;
+    if (action === 'play_again') this.engine.playAgain();
+    else this.backToLobby();
+  }
+
+  /** Called by the engine with each new game snapshot. */
+  private commitGame(game: GameState | null, players?: PlayerPublic[]) {
+    this.setRoom({ ...this.room, game, players: players ?? this.room.players });
     this.broadcast();
   }
 
@@ -171,6 +198,7 @@ export class HostController {
       players: this.room.players.map((p) => (p.id === id ? { ...p, connected } : p)),
     });
     this.broadcast();
+    this.engine.playersChanged();
   }
 
   removePlayer(id: string) {
@@ -182,10 +210,11 @@ export class HostController {
       const next = players.find((p) => !p.bot && p.connected) ?? players.find((p) => !p.bot);
       if (next) players = players.map((p) => (p.id === next.id ? { ...p, vip: true } : p));
     }
-    let phase = this.room.phase;
-    if (phase === 'starting' && players.filter((p) => !p.bot).length === 0) phase = 'lobby';
-    this.setRoom({ ...this.room, players, phase });
+    this.setRoom({ ...this.room, players });
+    // Nobody real left to play with: back to the lobby.
+    if (this.room.phase === 'game' && !players.some((p) => !p.bot)) return this.backToLobby();
     this.broadcast();
+    this.engine.playersChanged();
   }
 
   // ---------------- host-side actions ----------------
@@ -198,7 +227,9 @@ export class HostController {
   }
 
   backToLobby() {
-    this.setRoom({ ...this.room, phase: 'lobby' });
+    this.engine.stop();
+    const players = this.room.players.map((p) => ({ ...p, score: 0 }));
+    this.setRoom({ ...this.room, phase: 'lobby', game: null, players });
     this.broadcast();
   }
 
@@ -223,6 +254,7 @@ export class HostController {
     this.closed = true;
     this.t?.send('room_closed', { reason });
     clearInterval(this.keepalive);
+    this.engine.stop();
     this.holdTimers.forEach((t) => clearTimeout(t));
     this.unsubs.forEach((u) => u());
     const t = this.t;
@@ -253,7 +285,11 @@ export class HostController {
   /** Send the full snapshot to every phone. Cheap: a few hundred bytes. */
   private broadcast() {
     if (!this.t || this.closed) return;
-    this.t.send('state', this.room);
+    const room = this.room;
+    const timer = room.game?.timer;
+    // Phones can't trust our clock, so tell them how much time is left right now.
+    const out = timer ? { ...room, game: { ...room.game!, timer: { ...timer, remainingMs: Math.max(0, timer.endsAt - Date.now()) } } } : room;
+    this.t.send('state', out);
   }
 }
 

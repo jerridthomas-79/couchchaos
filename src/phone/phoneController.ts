@@ -1,5 +1,6 @@
 import { openRoom, type ConnStatus, type Transport } from '../net';
-import type { JoinResultMsg, PlayerPublic, RoomState } from '../net/protocol';
+import type { JoinResultMsg, PlayerPublic, RoomState, VipMsg } from '../net/protocol';
+import type { MiniGameId } from '../game/types';
 import { checkName } from '../lib/nameFilter';
 import { isValidRoomCode, normalizeRoomCode } from '../lib/roomCode';
 import { randomId } from '../lib/ids';
@@ -21,6 +22,10 @@ export interface PhoneView {
   busy: boolean;
   error: string;
   closedReason: string;
+  /** Local-clock deadline for the current step's timer (null = no timer). */
+  deadline: number | null;
+  /** stepKey of the item we've submitted for (shows "locked in" before the host confirms). */
+  submittedFor: string;
 }
 
 const FIND_TIMEOUT_MS = 6000;
@@ -35,6 +40,7 @@ export class PhoneController {
   private pendingJoin: ((r: JoinResultMsg) => void) | null = null;
   private hostLostTimer: number | undefined;
   private helloTimer: number | undefined;
+  private retryTimer: number | undefined;
 
   constructor() {
     const urlRoom = normalizeRoomCode(roomFromUrl());
@@ -52,6 +58,8 @@ export class PhoneController {
       busy: false,
       error: '',
       closedReason: '',
+      deadline: null,
+      submittedFor: '',
     });
     if (seatValid) void this.rejoin(seat!.avatar);
 
@@ -110,6 +118,28 @@ export class PhoneController {
       if (backToForm) this.disconnect();
       this.patch({ busy: false, step: backToForm ? 'form' : 'avatar', error: res.message || 'Could not join. Try again!' });
     }
+  }
+
+  /** Send an answer for the current item. Re-sent until the host lists us as locked in. */
+  submit(game: MiniGameId, item: number, data: unknown, auto = false) {
+    const key = this.v.room?.game?.stepKey ?? '';
+    if (this.v.submittedFor === key) return;
+    this.patch({ submittedFor: key });
+    const msg = { playerId: this.v.playerId, game, item, data, auto };
+    const send = () => this.t?.send('input', msg);
+    send();
+    clearInterval(this.retryTimer);
+    let tries = 0;
+    this.retryTimer = window.setInterval(() => {
+      const g = this.v.room?.game;
+      const done = !g || g.stepKey !== key || g.round?.locked.includes(this.v.playerId);
+      if (done || ++tries > 6) return clearInterval(this.retryTimer);
+      send();
+    }, 1500);
+  }
+
+  vip(action: VipMsg['action']) {
+    this.t?.send('vip', { playerId: this.v.playerId, action });
   }
 
   start() {
@@ -215,6 +245,14 @@ export class PhoneController {
     if (cur && cur.code === room.code && room.seq < cur.seq) return; // stale snapshot
     const me = room.players.find((p) => p.id === this.v.playerId) ?? null;
     const patch: Partial<PhoneView> = { room, me, hostHere: true };
+    // Timer: convert "ms left" into a local deadline; ignore tiny network jitter.
+    const t = room.game?.timer;
+    if (!t) patch.deadline = null;
+    else {
+      const d = Date.now() + t.remainingMs;
+      const stepChanged = cur?.game?.stepKey !== room.game?.stepKey;
+      if (stepChanged || this.v.deadline === null || Math.abs(d - this.v.deadline) > 600) patch.deadline = d;
+    }
     // Removed from the room (seat expired or kicked) while seated → back to the picker.
     if (this.v.step === 'seated' && !me) {
       clearSeat();
