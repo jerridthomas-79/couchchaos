@@ -9,13 +9,20 @@ export interface MiniGameContext {
 
 /**
  * Host-side logic for one round of a mini-game. A round is a series of items
- * (prompts); each item is a "play" step followed by a "reveal" step.
+ * (prompts); each item is one or more "play" stages followed by a "reveal" step.
  */
 export interface MiniGameHost {
   readonly id: MiniGameId;
   /** Advance to the next item and return how long players get to answer. */
   nextItem(): { durationMs: number };
   readonly itemIndex: number;
+  /**
+   * Optional multi-stage items (e.g. write → vote). Called when a play stage ends: return the
+   * next stage's duration to keep playing, or null to finish the item.
+   */
+  nextStage?(): { durationMs: number } | null;
+  /** Current stage within the item (0 for single-stage games). */
+  readonly stage?: number;
   /** Validate and store a player's input. Return true if it was accepted (or already stored). */
   input(playerId: string, data: unknown, auto: boolean): boolean;
   /** True once every player who should answer has answered. */

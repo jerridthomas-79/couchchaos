@@ -66,7 +66,8 @@ function makePlaceholder(a) {
     const band = Math.round(W * 0.07);
     roundRect(img, pad / 2, pad / 2, W - pad, H - pad, band, base, INK, stroke);
     roundRect(img, pad / 2 + band, pad / 2 + band, W - pad - band * 2, H - pad - band * 2, band / 2, [0, 0, 0, 0], INK, stroke);
-    labelBox = { cx: W / 2, cy: H / 2, w: W - pad - band * 3 };
+    // Label goes on the bottom band: the middle must stay clear (answers are drawn there).
+    labelBox = { cx: W / 2, cy: H - pad / 2 - band / 2, w: W - pad - band * 4, h: band * 0.6, oneLine: true };
   } else if (a.id === 'podium') {
     const bw = Math.round((W - pad * 2) / 3);
     const heights = [0.6, 0.85, 0.42];
@@ -83,7 +84,7 @@ function makePlaceholder(a) {
     roundRect(img, pad, pad, W - pad * 2, H - pad * 2, Math.round(Math.min(W, H) * 0.12), base, INK, stroke);
   }
 
-  const lines = Math.min(W, H) < 200 ? [a.id] : H < 400 ? [`${a.id}  ${W}X${H}`] : labels;
+  const lines = labelBox.oneLine ? [`${a.id}  ${W}X${H}`] : Math.min(W, H) < 200 ? [a.id] : H < 400 ? [`${a.id}  ${W}X${H}`] : labels;
   const maxScale = Math.max(2, Math.round(Math.min(W, H) / 40));
   drawCenteredLines(img, lines, labelBox.cx, labelBox.cy, labelBox.w, maxScale, a.category === 'avatars' ? INK : textColor, a.category === 'avatars' ? null : shadow, labelBox.h);
   return addPlaceholderMarker(encodePng(img, { alpha: a.transparent }));

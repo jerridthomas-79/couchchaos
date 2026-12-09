@@ -38,7 +38,44 @@ export interface HotTakeInput {
   value: number; // 0..10
 }
 
-export type RoundPublic = HotTakePublic;
+// ---------------- Fake Out ----------------
+export type FakeOutStage = 'write' | 'vote';
+export type FakeOutReject = 'truth' | 'rude' | 'empty';
+export interface FakeOutOption {
+  id: string;
+  text: string;
+}
+export interface FakeOutRevealOption extends FakeOutOption {
+  truth: boolean;
+  house: boolean; // a fake the game added (nobody gets points for it)
+  authors: string[]; // players who wrote this fake (several if they wrote the same thing)
+  voters: string[];
+}
+export interface FakeOutPublic {
+  game: 'fakeout';
+  item: number;
+  total: number;
+  stage: FakeOutStage;
+  /** The fact with one "____" blank. */
+  text: string;
+  /** Players done with the current stage. */
+  locked: string[];
+  /** Write stage: fakes the host bounced back, so the player writes another. `n` counts bounces. */
+  rejected: Record<string, { why: FakeOutReject; n: number }>;
+  /** Vote stage: the shuffled answers (truth hidden among them). */
+  options: FakeOutOption[];
+  /** Vote stage: which option each player wrote, so phones hide it. */
+  own: Record<string, string>;
+  reveal: null | {
+    answer: string;
+    /** Display order for the reveal: fakes that fooled people first, the truth last. */
+    options: FakeOutRevealOption[];
+    points: Record<string, number>;
+  };
+}
+export type FakeOutInput = { stage: 'write'; text: string } | { stage: 'vote'; option: string };
+
+export type RoundPublic = HotTakePublic | FakeOutPublic;
 
 export interface GameState {
   rounds: MiniGameId[];

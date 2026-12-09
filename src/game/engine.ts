@@ -3,6 +3,7 @@ import { readyGames } from './catalog';
 import { shuffle, type MiniGameContext, type MiniGameHost } from './miniGame';
 import type { GameState, GameStep, MiniGameId } from './types';
 import { HotTakeHost } from './hottake/host';
+import { FakeOutHost } from './fakeout/host';
 
 /** What the engine needs from the host controller. */
 export interface EngineHost {
@@ -14,7 +15,7 @@ export interface EngineHost {
 
 const FACTORIES: Record<MiniGameId, ((ctx: MiniGameContext) => MiniGameHost) | null> = {
   hottake: (ctx) => new HotTakeHost(ctx),
-  fakeout: null,
+  fakeout: (ctx) => new FakeOutHost(ctx),
   doodledash: null,
 };
 
@@ -53,7 +54,10 @@ export class GameEngine {
 
   start() {
     this.clearTimers();
-    const rounds = shuffle(readyGames(), Math.random);
+    // `?only=fakeout` (or a comma list) plays just those mini-games: handy for testing one game.
+    const only = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('only')?.split(',') : undefined;
+    const pick = readyGames().filter((id) => !only || only.includes(id));
+    const rounds = shuffle(pick.length ? pick : readyGames(), Math.random);
     const players = this.host.players().map((p) => ({ ...p, score: 0 }));
     this.game = {
       rounds,
@@ -121,8 +125,15 @@ export class GameEngine {
 
   private endPlay() {
     if (this.finishing || !this.mg || !this.game) return;
-    this.finishing = true;
     this.clearBots();
+    const next = this.mg.nextStage?.();
+    if (next) {
+      // Same item, next stage (e.g. Fake Out: writing → voting).
+      this.setStep('play', next.durationMs + TIMING.autoGraceMs, () => this.endPlay(), next.durationMs);
+      this.scheduleBots();
+      return;
+    }
+    this.finishing = true;
     const points = this.mg.finishItem();
     const g = this.game;
     for (const [id, p] of Object.entries(points)) g.roundPoints[id] = (g.roundPoints[id] ?? 0) + p;
@@ -162,12 +173,14 @@ export class GameEngine {
     const g = this.game!;
     clearTimeout(this.timer);
     if (SPEED !== 1) {
-      // Fast mode still leaves reveals long enough for their animations.
-      durationMs = step === 'reveal' ? Math.max(6000, durationMs * SPEED) : durationMs * SPEED;
-      shownMs = step === 'reveal' ? durationMs : shownMs * SPEED;
+      // Fast mode leaves reveals alone: their animations are timed.
+      if (step !== 'reveal') {
+        durationMs *= SPEED;
+        shownMs *= SPEED;
+      }
     }
     g.step = step;
-    g.stepKey = `${g.roundIndex}:${this.mg?.itemIndex ?? 0}:${step}`;
+    g.stepKey = `${g.roundIndex}:${this.mg?.itemIndex ?? 0}:${this.mg?.stage ?? 0}:${step}`;
     g.timer = shownMs > 0 ? { totalMs: shownMs, endsAt: Date.now() + shownMs, remainingMs: shownMs } : null;
     this.refresh();
     if (next) this.timer = window.setTimeout(next, durationMs);

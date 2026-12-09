@@ -17,6 +17,8 @@ Realtime runs on Supabase (Broadcast + Presence, no tables). The public URL + pu
 
 **Offline test mode:** add `?net=local` to every tab (e.g. `/?net=local#/host` plus a few `/?net=local#/` tabs). Tabs in one browser talk to each other directly, no server needed. Add `&dev=1` on the host for the bot-player buttons (they're always on in `npm run dev`).
 
+**Testing flags (host URL):** `dev=1` bot buttons · `fast=1` short timers · `only=fakeout` (or `hottake`, comma list) plays just those mini-games.
+
 ## Assets
 
 All art lives in `public/assets/` and is described by `public/assets/manifest.json`.

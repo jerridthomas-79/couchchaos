@@ -3,6 +3,7 @@ import { avatarById } from '../../content/avatars';
 import type { PlayerPublic } from '../../net/protocol';
 import type { HotTakePublic } from '../types';
 import { HostTopBar } from '../views/HostTopBar';
+import { LockedRow } from '../views/LockedRow';
 
 const byId = (players: PlayerPublic[], id: string) => players.find((p) => p.id === id);
 
@@ -27,24 +28,7 @@ export function HotTakeHostPlay({ r, players, deadline, totalMs }: { r: HotTakeP
           <p class="ht-howto">{spot?.name} sets the real answer in secret. Everyone else: guess on your phone!</p>
         </div>
       </div>
-      <LockedRow players={players} locked={r.locked} spotlightId={r.spotlightId} />
-    </div>
-  );
-}
-
-function LockedRow({ players, locked, spotlightId }: { players: PlayerPublic[]; locked: string[]; spotlightId: string }) {
-  return (
-    <div class="locked-row">
-      {players.map((p) => {
-        const done = locked.includes(p.id);
-        return (
-          <div class={`locked-chip ${done ? 'done' : ''} ${p.connected ? '' : 'away'}`} key={p.id}>
-            <AssetImg id={p.avatar} alt="" />
-            <span>{p.id === spotlightId ? '★ ' : ''}{p.name}</span>
-            {done && <i class="locked-check">✓</i>}
-          </div>
-        );
-      })}
+      <LockedRow players={players} locked={r.locked} starId={r.spotlightId} />
     </div>
   );
 }

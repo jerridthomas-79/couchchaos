@@ -4,6 +4,7 @@ import type { PhoneController, PhoneView } from '../../phone/phoneController';
 import { CATALOG } from '../catalog';
 import { ordinal, standings } from '../standings';
 import { HotTakePhonePlay, HotTakePhoneReveal } from '../hottake/PhoneViews';
+import { FakeOutPhonePlay, FakeOutPhoneReveal } from '../fakeout/PhoneViews';
 
 /** Phone view for every in-game step. */
 export function PhoneGame({ ctl, v }: { ctl: PhoneController; v: PhoneView }) {
@@ -29,9 +30,12 @@ export function PhoneGame({ ctl, v }: { ctl: PhoneController; v: PhoneView }) {
     case 'play':
       if (g.round?.game === 'hottake')
         body = <HotTakePhonePlay key={g.stepKey} ctl={ctl} r={g.round} me={me} players={room.players} stepKey={g.stepKey} deadline={v.deadline} />;
+      else if (g.round?.game === 'fakeout')
+        body = <FakeOutPhonePlay key={g.stepKey} ctl={ctl} r={g.round} me={me} players={room.players} stepKey={g.stepKey} deadline={v.deadline} />;
       break;
     case 'reveal':
       if (g.round?.game === 'hottake') body = <HotTakePhoneReveal r={g.round} me={me} />;
+      else if (g.round?.game === 'fakeout') body = <FakeOutPhoneReveal r={g.round} me={me} />;
       break;
     case 'scores': {
       const row = standings(room.players).find((r) => r.player.id === me.id);

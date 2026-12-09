@@ -138,6 +138,12 @@ export class PhoneController {
     }, 1500);
   }
 
+  /** The host bounced our answer (e.g. a Fake Out fake that was too true): allow a new submit. */
+  clearSubmitted() {
+    clearInterval(this.retryTimer);
+    if (this.v.submittedFor) this.patch({ submittedFor: '' });
+  }
+
   vip(action: VipMsg['action']) {
     this.t?.send('vip', { playerId: this.v.playerId, action });
   }

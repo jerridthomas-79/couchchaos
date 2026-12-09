@@ -28,8 +28,12 @@ export const CATALOG: Record<MiniGameId, MiniGameInfo> = {
     title: 'Fake Out',
     titleAsset: 'title_fakeout',
     tagline: 'Fool your friends, find the truth.',
-    rules: ['Coming in Phase 4'],
-    ready: false,
+    rules: [
+      'A weird-but-true fact appears with one word missing.',
+      'Write a fake answer that sounds true enough to fool everyone.',
+      'Then find the real answer. +500 for the truth, +250 for each player your fake fools!',
+    ],
+    ready: true,
   },
   doodledash: {
     id: 'doodledash',

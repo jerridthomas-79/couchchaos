@@ -39,12 +39,18 @@ export function checkName(raw: string): NameCheck {
   const name = cleanName(raw).trim();
   if (!name) return { ok: false, reason: 'Type a name first' };
   if (name.length > NAME_MAX) return { ok: false, reason: `Max ${NAME_MAX} characters` };
-  const n = normalize(name);
+  if (isRude(name)) return { ok: false, reason: 'Let’s pick a friendlier name' };
+  return { ok: true, name };
+}
+
+/** True if the text contains a rude word (also used for typed answers in the games). */
+export function isRude(text: string, allow: string[] = []): boolean {
+  const n = normalize(text);
   const squashed = n.replace(/[^a-z]/g, '').replace(/(.)\1+/g, '$1'); // "fuuuck" → "fuck"
   const plain = n.replace(/[^a-z]/g, '');
   const words = n.split(/[^a-z]+/).filter(Boolean);
-  const substrHit = BAD.some((b) => !BAD_WORDS.has(b) && (plain.includes(b) || squashed.includes(b)));
-  const wordHit = words.some((w) => BAD_WORDS.has(w) || BAD_WORDS.has(w.replace(/(.)\1+/g, '$1'))) || BAD_WORDS.has(plain);
-  if (substrHit || wordHit) return { ok: false, reason: 'Let’s pick a friendlier name' };
-  return { ok: true, name };
+  const bad = (w: string) => BAD_WORDS.has(w) && !allow.includes(w);
+  const substrHit = BAD.some((b) => !BAD_WORDS.has(b) && !allow.includes(b) && (plain.includes(b) || squashed.includes(b)));
+  const wordHit = words.some((w) => bad(w) || bad(w.replace(/(.)\1+/g, '$1'))) || bad(plain);
+  return substrHit || wordHit;
 }

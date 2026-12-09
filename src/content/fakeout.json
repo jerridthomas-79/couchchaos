@@ -1,0 +1,989 @@
+{
+  "about": "Fake Out facts. One ____ blank each. answer = the truth; alts = other spellings that count as the truth (player fakes matching these are rejected); lies = house fakes used by bots and to pad the options. kid: true = easier, family-safe.",
+  "facts": [
+    {
+      "id": "fo001",
+      "kid": true,
+      "text": "A group of flamingos is called a ____.",
+      "answer": "flamboyance",
+      "alts": [],
+      "lies": [
+        "pinkening",
+        "strut",
+        "flock party"
+      ]
+    },
+    {
+      "id": "fo002",
+      "kid": true,
+      "text": "A baby kangaroo is called a ____.",
+      "answer": "joey",
+      "alts": [],
+      "lies": [
+        "kipper",
+        "bouncer",
+        "pouchling"
+      ]
+    },
+    {
+      "id": "fo003",
+      "kid": true,
+      "text": "A group of owls is called a ____.",
+      "answer": "parliament",
+      "alts": [],
+      "lies": [
+        "hootenanny",
+        "library",
+        "committee"
+      ]
+    },
+    {
+      "id": "fo004",
+      "kid": true,
+      "text": "An octopus has ____ hearts.",
+      "answer": "three",
+      "alts": [
+        "3"
+      ],
+      "lies": [
+        "two",
+        "five",
+        "eight"
+      ]
+    },
+    {
+      "id": "fo005",
+      "kid": true,
+      "text": "Archaeologists found pots of ____ in ancient Egyptian tombs that were still safe to eat.",
+      "answer": "honey",
+      "alts": [],
+      "lies": [
+        "pickles",
+        "peanut butter",
+        "jelly beans"
+      ]
+    },
+    {
+      "id": "fo006",
+      "kid": true,
+      "text": "Cows can have best ____ and get stressed when they're apart.",
+      "answer": "friends",
+      "alts": [
+        "friend"
+      ],
+      "lies": [
+        "blankets",
+        "songs",
+        "fields"
+      ]
+    },
+    {
+      "id": "fo007",
+      "kid": true,
+      "text": "Sea otters hold ____ while they sleep so they don't drift apart.",
+      "answer": "hands",
+      "alts": [
+        "paws",
+        "hand",
+        "paw"
+      ],
+      "lies": [
+        "seaweed",
+        "their breath",
+        "rocks"
+      ]
+    },
+    {
+      "id": "fo008",
+      "kid": true,
+      "text": "The national animal of Scotland is the ____.",
+      "answer": "unicorn",
+      "alts": [],
+      "lies": [
+        "haggis",
+        "loch ness monster",
+        "red squirrel"
+      ]
+    },
+    {
+      "id": "fo009",
+      "kid": true,
+      "text": "A shrimp's heart is in its ____.",
+      "answer": "head",
+      "alts": [],
+      "lies": [
+        "tail",
+        "legs",
+        "back"
+      ]
+    },
+    {
+      "id": "fo010",
+      "kid": true,
+      "text": "Bananas are technically a kind of ____.",
+      "answer": "berry",
+      "alts": [
+        "berries"
+      ],
+      "lies": [
+        "herb",
+        "grass",
+        "nut"
+      ]
+    },
+    {
+      "id": "fo011",
+      "kid": true,
+      "text": "Wombats make poop shaped like ____.",
+      "answer": "cubes",
+      "alts": [
+        "cube",
+        "squares",
+        "square",
+        "dice",
+        "boxes"
+      ],
+      "lies": [
+        "stars",
+        "hearts",
+        "pyramids"
+      ]
+    },
+    {
+      "id": "fo012",
+      "kid": true,
+      "text": "A group of pugs is called a ____.",
+      "answer": "grumble",
+      "alts": [],
+      "lies": [
+        "snort",
+        "wrinkle",
+        "squish"
+      ]
+    },
+    {
+      "id": "fo013",
+      "kid": true,
+      "text": "The dot over a lowercase i is called a ____.",
+      "answer": "tittle",
+      "alts": [],
+      "lies": [
+        "jot",
+        "speck",
+        "pip"
+      ]
+    },
+    {
+      "id": "fo014",
+      "kid": true,
+      "text": "Butterflies taste things with their ____.",
+      "answer": "feet",
+      "alts": [
+        "foot",
+        "legs"
+      ],
+      "lies": [
+        "wings",
+        "antennae",
+        "eyes"
+      ]
+    },
+    {
+      "id": "fo015",
+      "kid": true,
+      "text": "Hippos ooze a red liquid from their skin that works like ____.",
+      "answer": "sunscreen",
+      "alts": [
+        "sun screen",
+        "sunblock"
+      ],
+      "lies": [
+        "perfume",
+        "bug spray",
+        "glue"
+      ]
+    },
+    {
+      "id": "fo016",
+      "kid": true,
+      "text": "Some penguins give their crush a ____ as a gift.",
+      "answer": "pebble",
+      "alts": [
+        "pebbles",
+        "rock",
+        "rocks",
+        "stone",
+        "stones"
+      ],
+      "lies": [
+        "fish",
+        "feather",
+        "snowball"
+      ]
+    },
+    {
+      "id": "fo017",
+      "kid": true,
+      "text": "A blue whale's tongue can weigh as much as an ____.",
+      "answer": "elephant",
+      "alts": [
+        "elephants"
+      ],
+      "lies": [
+        "airplane",
+        "ice cream truck",
+        "oak tree"
+      ]
+    },
+    {
+      "id": "fo018",
+      "kid": true,
+      "text": "A pineapple plant takes about ____ years to grow one pineapple.",
+      "answer": "two",
+      "alts": [
+        "2"
+      ],
+      "lies": [
+        "five",
+        "ten",
+        "seven"
+      ]
+    },
+    {
+      "id": "fo019",
+      "kid": true,
+      "text": "A group of jellyfish is called a ____.",
+      "answer": "smack",
+      "alts": [],
+      "lies": [
+        "wobble",
+        "jiggle",
+        "sting"
+      ]
+    },
+    {
+      "id": "fo020",
+      "kid": true,
+      "text": "Goats have ____-shaped pupils.",
+      "answer": "rectangle",
+      "alts": [
+        "rectangular",
+        "rectangles",
+        "rectangle shaped",
+        "box",
+        "square"
+      ],
+      "lies": [
+        "star",
+        "heart",
+        "diamond"
+      ]
+    },
+    {
+      "id": "fo021",
+      "kid": true,
+      "text": "The first toy ever advertised on TV was ____.",
+      "answer": "Mr. Potato Head",
+      "alts": [
+        "mister potato head",
+        "potato head",
+        "mr. potato head"
+      ],
+      "lies": [
+        "the yo-yo",
+        "a teddy bear",
+        "silly putty"
+      ]
+    },
+    {
+      "id": "fo022",
+      "kid": true,
+      "text": "On Venus, a day is longer than a ____.",
+      "answer": "year",
+      "alts": [
+        "venus year"
+      ],
+      "lies": [
+        "week",
+        "month",
+        "century"
+      ]
+    },
+    {
+      "id": "fo023",
+      "kid": true,
+      "text": "A sloth can hold its breath longer than a ____.",
+      "answer": "dolphin",
+      "alts": [
+        "dolphins"
+      ],
+      "lies": [
+        "whale",
+        "penguin",
+        "shark"
+      ]
+    },
+    {
+      "id": "fo024",
+      "kid": true,
+      "text": "A cat has ____ muscles in each ear.",
+      "answer": "32",
+      "alts": [
+        "thirty-two",
+        "thirty two"
+      ],
+      "lies": [
+        "4",
+        "12",
+        "100"
+      ]
+    },
+    {
+      "id": "fo025",
+      "kid": true,
+      "text": "Elephants are the only mammals that can't ____.",
+      "answer": "jump",
+      "alts": [],
+      "lies": [
+        "swim",
+        "whistle",
+        "sneeze"
+      ]
+    },
+    {
+      "id": "fo026",
+      "kid": true,
+      "text": "The Eiffel Tower gets about 6 inches taller in the ____.",
+      "answer": "summer",
+      "alts": [
+        "summertime",
+        "summer time"
+      ],
+      "lies": [
+        "rain",
+        "morning",
+        "winter"
+      ]
+    },
+    {
+      "id": "fo027",
+      "kid": true,
+      "text": "Scientists named a type of ____ after Beyoncé.",
+      "answer": "horse fly",
+      "alts": [
+        "horsefly",
+        "fly"
+      ],
+      "lies": [
+        "butterfly",
+        "seahorse",
+        "rose"
+      ]
+    },
+    {
+      "id": "fo028",
+      "kid": true,
+      "text": "In the 1830s, ketchup was sold as ____.",
+      "answer": "medicine",
+      "alts": [
+        "a medicine",
+        "medication"
+      ],
+      "lies": [
+        "hair gel",
+        "paint",
+        "perfume"
+      ]
+    },
+    {
+      "id": "fo029",
+      "kid": true,
+      "text": "The first carrots were ____, not orange.",
+      "answer": "purple",
+      "alts": [
+        "purple and yellow",
+        "yellow"
+      ],
+      "lies": [
+        "blue",
+        "white",
+        "green"
+      ]
+    },
+    {
+      "id": "fo030",
+      "kid": true,
+      "text": "A bolt of lightning is about ____ times hotter than the surface of the Sun.",
+      "answer": "five",
+      "alts": [
+        "5"
+      ],
+      "lies": [
+        "two",
+        "fifty",
+        "a hundred"
+      ]
+    },
+    {
+      "id": "fo031",
+      "kid": true,
+      "text": "Sea stars have no ____. They pump seawater through their bodies instead.",
+      "answer": "blood",
+      "alts": [],
+      "lies": [
+        "bones",
+        "toes",
+        "eyes"
+      ]
+    },
+    {
+      "id": "fo032",
+      "kid": true,
+      "text": "A group of porcupines is called a ____.",
+      "answer": "prickle",
+      "alts": [],
+      "lies": [
+        "pokey",
+        "pincushion",
+        "spike"
+      ]
+    },
+    {
+      "id": "fo033",
+      "kid": true,
+      "text": "A dog's nose print is as unique as a human's ____.",
+      "answer": "fingerprint",
+      "alts": [
+        "fingerprints",
+        "finger print"
+      ],
+      "lies": [
+        "smile",
+        "voice",
+        "face"
+      ]
+    },
+    {
+      "id": "fo034",
+      "kid": true,
+      "text": "Some turtles can breathe through their ____.",
+      "answer": "butt",
+      "alts": [
+        "butts",
+        "bottom",
+        "bottoms",
+        "bum",
+        "rear",
+        "behind"
+      ],
+      "lies": [
+        "shell",
+        "toes",
+        "eyes"
+      ]
+    },
+    {
+      "id": "fo035",
+      "kid": true,
+      "text": "Under all that white fur, polar bears have ____ skin.",
+      "answer": "black",
+      "alts": [
+        "dark"
+      ],
+      "lies": [
+        "pink",
+        "blue",
+        "white"
+      ]
+    },
+    {
+      "id": "fo036",
+      "kid": true,
+      "text": "Astronauts left about 96 bags of ____ on the Moon.",
+      "answer": "poop",
+      "alts": [
+        "poo"
+      ],
+      "lies": [
+        "trash",
+        "moon rocks",
+        "socks"
+      ]
+    },
+    {
+      "id": "fo037",
+      "kid": true,
+      "text": "Honeybees can learn to recognize human ____.",
+      "answer": "faces",
+      "alts": [
+        "face"
+      ],
+      "lies": [
+        "voices",
+        "shoes",
+        "names"
+      ]
+    },
+    {
+      "id": "fo038",
+      "kid": true,
+      "text": "A woodpecker's tongue wraps all the way around its ____.",
+      "answer": "skull",
+      "alts": [
+        "brain",
+        "head"
+      ],
+      "lies": [
+        "neck",
+        "beak",
+        "body"
+      ]
+    },
+    {
+      "id": "fo039",
+      "kid": true,
+      "text": "____ is one of the longest words you can type using only the top row of letters on a keyboard.",
+      "answer": "typewriter",
+      "alts": [],
+      "lies": [
+        "pepperoni",
+        "rooftop",
+        "tripwire"
+      ]
+    },
+    {
+      "id": "fo040",
+      "kid": true,
+      "text": "Frogs use their ____ to help push food down when they swallow.",
+      "answer": "eyes",
+      "alts": [
+        "eyeballs",
+        "eye"
+      ],
+      "lies": [
+        "toes",
+        "tongue",
+        "ears"
+      ]
+    },
+    {
+      "id": "fo041",
+      "kid": true,
+      "text": "Rabbits can't ____.",
+      "answer": "throw up",
+      "alts": [
+        "vomit",
+        "puke",
+        "barf"
+      ],
+      "lies": [
+        "whistle",
+        "sneeze",
+        "swim"
+      ]
+    },
+    {
+      "id": "fo042",
+      "kid": true,
+      "text": "An ostrich's eye is bigger than its ____.",
+      "answer": "brain",
+      "alts": [],
+      "lies": [
+        "heart",
+        "beak",
+        "egg"
+      ]
+    },
+    {
+      "id": "fo043",
+      "kid": true,
+      "text": "Play-Doh was first made to clean ____.",
+      "answer": "wallpaper",
+      "alts": [
+        "walls"
+      ],
+      "lies": [
+        "teeth",
+        "windows",
+        "shoes"
+      ]
+    },
+    {
+      "id": "fo044",
+      "kid": true,
+      "text": "The world's first webcam watched a ____ pot at a university.",
+      "answer": "coffee",
+      "alts": [
+        "coffee pot"
+      ],
+      "lies": [
+        "flower",
+        "cooking",
+        "honey"
+      ]
+    },
+    {
+      "id": "fo045",
+      "kid": true,
+      "text": "The plastic tip on the end of a shoelace is called an ____.",
+      "answer": "aglet",
+      "alts": [],
+      "lies": [
+        "eyelet",
+        "tiplet",
+        "nubbin"
+      ]
+    },
+    {
+      "id": "fo046",
+      "kid": true,
+      "text": "The wood frog can survive being ____ solid in winter.",
+      "answer": "frozen",
+      "alts": [
+        "froze"
+      ],
+      "lies": [
+        "buried",
+        "dried",
+        "squished"
+      ]
+    },
+    {
+      "id": "fo047",
+      "kid": true,
+      "text": "The letter ____ is the only one that doesn't appear in any U.S. state name.",
+      "answer": "Q",
+      "alts": [],
+      "lies": [
+        "z",
+        "x",
+        "j"
+      ]
+    },
+    {
+      "id": "fo048",
+      "kid": true,
+      "text": "Kangaroos can't walk ____.",
+      "answer": "backwards",
+      "alts": [
+        "backward"
+      ],
+      "lies": [
+        "sideways",
+        "in sand",
+        "slowly"
+      ]
+    },
+    {
+      "id": "fo049",
+      "kid": true,
+      "text": "A blue whale's heart is about the size of a small ____.",
+      "answer": "car",
+      "alts": [
+        "golf cart"
+      ],
+      "lies": [
+        "house",
+        "piano",
+        "bathtub"
+      ]
+    },
+    {
+      "id": "fo050",
+      "kid": true,
+      "text": "Peanuts aren't really nuts. They're ____.",
+      "answer": "legumes",
+      "alts": [
+        "legume",
+        "beans",
+        "bean",
+        "peas"
+      ],
+      "lies": [
+        "seeds",
+        "fruit",
+        "roots"
+      ]
+    },
+    {
+      "id": "fo051",
+      "kid": true,
+      "text": "A group of ferrets is called a ____.",
+      "answer": "business",
+      "alts": [],
+      "lies": [
+        "scurry",
+        "mischief",
+        "slink"
+      ]
+    },
+    {
+      "id": "fo052",
+      "kid": true,
+      "text": "Bubble wrap was first invented to be ____.",
+      "answer": "wallpaper",
+      "alts": [
+        "wall paper"
+      ],
+      "lies": [
+        "a pool cover",
+        "a raincoat",
+        "a toy"
+      ]
+    },
+    {
+      "id": "fo053",
+      "kid": true,
+      "text": "The Twitter bird logo had a name: ____.",
+      "answer": "Larry",
+      "alts": [
+        "larry the bird"
+      ],
+      "lies": [
+        "tweety",
+        "chirpy",
+        "blue"
+      ]
+    },
+    {
+      "id": "fo054",
+      "kid": false,
+      "text": "A group of crows is called a ____.",
+      "answer": "murder",
+      "alts": [],
+      "lies": [
+        "mystery",
+        "gossip",
+        "shadow"
+      ]
+    },
+    {
+      "id": "fo055",
+      "kid": false,
+      "text": "Cleopatra lived closer in time to the Moon landing than to the building of the ____.",
+      "answer": "Great Pyramid",
+      "alts": [
+        "pyramids",
+        "pyramid",
+        "great pyramids",
+        "great pyramid of giza"
+      ],
+      "lies": [
+        "colosseum",
+        "great wall",
+        "sphinx"
+      ]
+    },
+    {
+      "id": "fo056",
+      "kid": false,
+      "text": "Oxford University is older than the ____ Empire.",
+      "answer": "Aztec",
+      "alts": [
+        "aztecs"
+      ],
+      "lies": [
+        "roman",
+        "mongol",
+        "byzantine"
+      ]
+    },
+    {
+      "id": "fo057",
+      "kid": false,
+      "text": "The man who designed the Pringles can was buried in ____.",
+      "answer": "a Pringles can",
+      "alts": [
+        "pringles can",
+        "pringles",
+        "pringle can"
+      ],
+      "lies": [
+        "a lunchbox",
+        "a cereal box",
+        "a bathtub"
+      ]
+    },
+    {
+      "id": "fo058",
+      "kid": false,
+      "text": "The shortest war in history lasted about ____ minutes.",
+      "answer": "38",
+      "alts": [
+        "thirty-eight",
+        "thirty eight",
+        "40",
+        "forty"
+      ],
+      "lies": [
+        "9",
+        "12",
+        "90"
+      ]
+    },
+    {
+      "id": "fo059",
+      "kid": false,
+      "text": "Nintendo started in 1889 as a company that made ____.",
+      "answer": "playing cards",
+      "alts": [
+        "cards",
+        "card games",
+        "trading cards"
+      ],
+      "lies": [
+        "umbrellas",
+        "clocks",
+        "bicycles"
+      ]
+    },
+    {
+      "id": "fo060",
+      "kid": false,
+      "text": "In Switzerland, it's illegal to own just one ____.",
+      "answer": "guinea pig",
+      "alts": [
+        "guinea-pig"
+      ],
+      "lies": [
+        "goldfish",
+        "shoe",
+        "cow"
+      ]
+    },
+    {
+      "id": "fo061",
+      "kid": false,
+      "text": "Before alarm clocks, people paid \"knocker-uppers\" to shoot ____ at their windows.",
+      "answer": "peas",
+      "alts": [
+        "dried peas",
+        "pea"
+      ],
+      "lies": [
+        "acorns",
+        "marbles",
+        "pebbles"
+      ]
+    },
+    {
+      "id": "fo062",
+      "kid": false,
+      "text": "Google's original name was ____.",
+      "answer": "BackRub",
+      "alts": [
+        "back rub"
+      ],
+      "lies": [
+        "searchy",
+        "bluebird",
+        "findit"
+      ]
+    },
+    {
+      "id": "fo063",
+      "kid": false,
+      "text": "A \"jiffy\" is a real unit of time: about one hundredth of a ____.",
+      "answer": "second",
+      "alts": [
+        "seconds"
+      ],
+      "lies": [
+        "minute",
+        "hour",
+        "day"
+      ]
+    },
+    {
+      "id": "fo064",
+      "kid": false,
+      "text": "Lobster was once considered cheap food for ____.",
+      "answer": "prisoners",
+      "alts": [
+        "prisoner",
+        "servants",
+        "the poor",
+        "poor people",
+        "prison"
+      ],
+      "lies": [
+        "cats",
+        "farm animals",
+        "sailors"
+      ]
+    },
+    {
+      "id": "fo065",
+      "kid": false,
+      "text": "Abraham Lincoln is in the National ____ Hall of Fame.",
+      "answer": "wrestling",
+      "alts": [],
+      "lies": [
+        "beard",
+        "bowling",
+        "chess"
+      ]
+    },
+    {
+      "id": "fo066",
+      "kid": false,
+      "text": "A traditional chef's hat has ____ pleats.",
+      "answer": "100",
+      "alts": [
+        "one hundred",
+        "a hundred",
+        "hundred"
+      ],
+      "lies": [
+        "12",
+        "7",
+        "50"
+      ]
+    },
+    {
+      "id": "fo067",
+      "kid": false,
+      "text": "The Hundred Years' War lasted ____ years.",
+      "answer": "116",
+      "alts": [
+        "one hundred sixteen",
+        "one hundred and sixteen"
+      ],
+      "lies": [
+        "99",
+        "100",
+        "104"
+      ]
+    },
+    {
+      "id": "fo068",
+      "kid": false,
+      "text": "In the Middle Ages, a \"moment\" was a unit of time equal to ____ seconds.",
+      "answer": "90",
+      "alts": [
+        "ninety"
+      ],
+      "lies": [
+        "5",
+        "30",
+        "60"
+      ]
+    },
+    {
+      "id": "fo069",
+      "kid": false,
+      "text": "The 50-star U.S. flag was designed by a ____ student for a class project.",
+      "answer": "high school",
+      "alts": [
+        "highschool",
+        "17 year old",
+        "teenage"
+      ],
+      "lies": [
+        "college",
+        "art school",
+        "fourth grade"
+      ]
+    }
+  ]
+}
