@@ -1,0 +1,10 @@
+[
+  { "id": "avatar_01", "name": "Toasty",      "color": "#FFF4E0", "colorName": "Cream",     "look": "a slice of toast with tiny arms and a big grin; Cream bread face with a golden Tangerine (#FF8A3D) crust edge" },
+  { "id": "avatar_02", "name": "Moss",        "color": "#3DDC97", "colorName": "Mint",      "look": "a round, fuzzy green moss blob with sleepy half-closed eyes and a tiny content smile" },
+  { "id": "avatar_03", "name": "Bolt",        "color": "#3FA9F5", "colorName": "Sky",       "look": "a nervous little Sky-blue thundercloud with a Sunny (#FFD23F) zigzag lightning tuft on top, worried eyebrows, tiny stubby feet" },
+  { "id": "avatar_04", "name": "Pickle Pete", "color": "#6CBF3A", "colorName": "Pickle",    "look": "a bumpy pickle standing upright wearing oversized Hot Pink (#FF4F9A) and Cream sneakers, confident grin" },
+  { "id": "avatar_05", "name": "Waffles",     "color": "#FFD23F", "colorName": "Sunny",     "look": "a cat whose whole body has a waffle grid texture, golden Sunny color, curled tail, happy squint" },
+  { "id": "avatar_06", "name": "Dot",         "color": "#FF8A3D", "colorName": "Tangerine", "look": "an orange (Tangerine) ladybug with Ink spots, standing upright, wearing a tiny Sky-blue backpack, excited wave" },
+  { "id": "avatar_07", "name": "Gumbo",       "color": "#FF4F9A", "colorName": "Hot Pink",  "look": "a gumball machine with a Hot Pink base and coin slot, clear glass globe full of multicolored gumballs, little legs, cheeky smile" },
+  { "id": "avatar_08", "name": "Spork",       "color": "#A98BEB", "colorName": "Lilac",     "look": "a cheerful Lilac (light Grape) plastic spork standing upright, curly Ink mustache, big friendly eyes, waving" }
+]
