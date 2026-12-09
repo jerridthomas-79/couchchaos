@@ -7,15 +7,19 @@ import { useStore } from '../lib/store';
 import { NAME_MAX, cleanName } from '../lib/nameFilter';
 import { canConnect, netMode } from '../net';
 import { MIN_PLAYERS } from '../net/protocol';
+import { PhoneGame } from '../game/views/PhoneGame';
+import { devToolsEnabled } from '../lib/dev';
 
 export function PhoneScreen() {
   const ctl = useMemo(() => new PhoneController(), []);
+  if (devToolsEnabled()) (window as unknown as { __phone: PhoneController }).__phone = ctl;
   const v = useStore(ctl.view);
 
   let body;
   if (!canConnect()) body = <Card title="Not set up yet" text="This copy of Couch Chaos has no game server configured." />;
   else if (v.step === 'form' || v.step === 'finding') body = <JoinForm ctl={ctl} />;
   else if (v.step === 'avatar') body = <AvatarPicker ctl={ctl} />;
+  else if (v.step === 'seated' && v.room?.phase === 'game' && v.room.game) body = <PhoneGame ctl={ctl} v={v} />;
   else if (v.step === 'seated') body = <Seated ctl={ctl} />;
   else
     body = (
@@ -151,9 +155,7 @@ function Seated({ ctl }: { ctl: PhoneController }) {
         <div class="ph-me-name" style={{ borderColor: color }}>{me.name}</div>
       </div>
 
-      {room?.phase === 'starting' ? (
-        <Card title="Here we go!" text="Look at the TV!" />
-      ) : me.vip ? (
+      {me.vip ? (
         <>
           <p class="ph-note">You’re the VIP! Start when everyone’s in.</p>
           <button class="btn btn-big" disabled={count < MIN_PLAYERS} onClick={() => ctl.start()}>

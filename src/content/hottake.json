@@ -1,0 +1,405 @@
+{
+ "about": "Hot Take Meter prompts. {name} = the spotlight player. 'self' is shown on the spotlight player's own phone. kid:true prompts are used in Kid Mode; all prompts are family-friendly.",
+ "prompts": [
+  {
+   "id": "ht001",
+   "kid": true,
+   "text": "How much does {name} like pineapple on pizza?",
+   "self": "How much do YOU like pineapple on pizza?",
+   "low": "Gross",
+   "high": "Perfection"
+  },
+  {
+   "id": "ht002",
+   "kid": true,
+   "text": "How brave is {name} during a thunderstorm?",
+   "self": "How brave are YOU during a thunderstorm?",
+   "low": "Under the bed",
+   "high": "Dancing in it"
+  },
+  {
+   "id": "ht003",
+   "kid": true,
+   "text": "How much does {name} love bath time?",
+   "self": "How much do YOU love bath time?",
+   "low": "Never again",
+   "high": "Bubble heaven"
+  },
+  {
+   "id": "ht004",
+   "kid": true,
+   "text": "How good is {name} at keeping a secret?",
+   "self": "How good are YOU at keeping a secret?",
+   "low": "Blabbermouth",
+   "high": "Locked vault"
+  },
+  {
+   "id": "ht005",
+   "kid": true,
+   "text": "How much does {name} like broccoli?",
+   "self": "How much do YOU like broccoli?",
+   "low": "Tiny tree of doom",
+   "high": "Give me more"
+  },
+  {
+   "id": "ht006",
+   "kid": true,
+   "text": "How messy is {name}'s room right now?",
+   "self": "How messy is YOUR room right now?",
+   "low": "Spotless",
+   "high": "Lost a sock in 2019"
+  },
+  {
+   "id": "ht007",
+   "kid": true,
+   "text": "How much does {name} love roller coasters?",
+   "self": "How much do YOU love roller coasters?",
+   "low": "Nope",
+   "high": "Again again again"
+  },
+  {
+   "id": "ht008",
+   "kid": true,
+   "text": "How good is {name} at hide and seek?",
+   "self": "How good are YOU at hide and seek?",
+   "low": "Found instantly",
+   "high": "Still hiding"
+  },
+  {
+   "id": "ht009",
+   "kid": true,
+   "text": "How much would {name} enjoy a day with no screens?",
+   "self": "How much would YOU enjoy a day with no screens?",
+   "low": "Nightmare",
+   "high": "Sounds peaceful"
+  },
+  {
+   "id": "ht010",
+   "kid": true,
+   "text": "How excited does {name} get about snow days?",
+   "self": "How excited do YOU get about snow days?",
+   "low": "Meh",
+   "high": "Snow angel champion"
+  },
+  {
+   "id": "ht011",
+   "kid": true,
+   "text": "How much does {name} like spicy food?",
+   "self": "How much do YOU like spicy food?",
+   "low": "Ketchup is spicy",
+   "high": "Bring the fire"
+  },
+  {
+   "id": "ht012",
+   "kid": true,
+   "text": "How good is {name} at dancing?",
+   "self": "How good are YOU at dancing?",
+   "low": "Two left feet",
+   "high": "Dance floor legend"
+  },
+  {
+   "id": "ht013",
+   "kid": true,
+   "text": "How scared is {name} of spiders?",
+   "self": "How scared are YOU of spiders?",
+   "low": "Pet spider, please",
+   "high": "Moving out"
+  },
+  {
+   "id": "ht014",
+   "kid": true,
+   "text": "How much does {name} love dogs?",
+   "self": "How much do YOU love dogs?",
+   "low": "Not a dog person",
+   "high": "Every dog is my friend"
+  },
+  {
+   "id": "ht015",
+   "kid": true,
+   "text": "How much does {name} love cats?",
+   "self": "How much do YOU love cats?",
+   "low": "No thanks",
+   "high": "Cat royalty"
+  },
+  {
+   "id": "ht016",
+   "kid": true,
+   "text": "How good is {name} at sharing snacks?",
+   "self": "How good are YOU at sharing snacks?",
+   "low": "Mine, all mine",
+   "high": "Snack fairy"
+  },
+  {
+   "id": "ht017",
+   "kid": true,
+   "text": "How much does {name} like waking up early?",
+   "self": "How much do YOU like waking up early?",
+   "low": "Five more hours",
+   "high": "Sunrise buddy"
+  },
+  {
+   "id": "ht018",
+   "kid": true,
+   "text": "How loud is {name}'s sneeze?",
+   "self": "How loud is YOUR sneeze?",
+   "low": "Tiny mouse",
+   "high": "Shakes the house"
+  },
+  {
+   "id": "ht019",
+   "kid": true,
+   "text": "How much does {name} enjoy board games?",
+   "self": "How much do YOU enjoy board games?",
+   "low": "Boring",
+   "high": "Game night forever"
+  },
+  {
+   "id": "ht020",
+   "kid": true,
+   "text": "How good is {name} at drawing?",
+   "self": "How good are YOU at drawing?",
+   "low": "Stick people",
+   "high": "Museum ready"
+  },
+  {
+   "id": "ht021",
+   "kid": true,
+   "text": "How much does {name} like camping outdoors?",
+   "self": "How much do YOU like camping outdoors?",
+   "low": "Where's the wifi",
+   "high": "Born in a tent"
+  },
+  {
+   "id": "ht022",
+   "kid": true,
+   "text": "How competitive is {name} at games?",
+   "self": "How competitive are YOU at games?",
+   "low": "Just here for fun",
+   "high": "Must. Win."
+  },
+  {
+   "id": "ht023",
+   "kid": true,
+   "text": "How much would {name} like to be an astronaut?",
+   "self": "How much would YOU like to be an astronaut?",
+   "low": "Feet on the ground",
+   "high": "Launch me now"
+  },
+  {
+   "id": "ht024",
+   "kid": true,
+   "text": "How good is {name} at telling jokes?",
+   "self": "How good are YOU at telling jokes?",
+   "low": "Crickets",
+   "high": "Comedy star"
+  },
+  {
+   "id": "ht025",
+   "kid": true,
+   "text": "How much does {name} love chocolate?",
+   "self": "How much do YOU love chocolate?",
+   "low": "It's fine",
+   "high": "Chocolate river"
+  },
+  {
+   "id": "ht026",
+   "kid": true,
+   "text": "How patient is {name} when waiting in line?",
+   "self": "How patient are YOU when waiting in line?",
+   "low": "Already melting",
+   "high": "Calm as a lake"
+  },
+  {
+   "id": "ht027",
+   "kid": true,
+   "text": "How much does {name} like singing out loud?",
+   "self": "How much do YOU like singing out loud?",
+   "low": "Only in my head",
+   "high": "Concert every day"
+  },
+  {
+   "id": "ht028",
+   "kid": true,
+   "text": "How good is {name} at building with blocks?",
+   "self": "How good are YOU at building with blocks?",
+   "low": "Instant collapse",
+   "high": "Master builder"
+  },
+  {
+   "id": "ht029",
+   "kid": true,
+   "text": "How much does {name} enjoy reading books?",
+   "self": "How much do YOU enjoy reading books?",
+   "low": "Movie instead",
+   "high": "Library sleepover"
+  },
+  {
+   "id": "ht030",
+   "kid": true,
+   "text": "How tickly is {name}?",
+   "self": "How tickly are YOU?",
+   "low": "Not at all",
+   "high": "Don't even look at me"
+  },
+  {
+   "id": "ht031",
+   "kid": true,
+   "text": "How much does {name} like trying new foods?",
+   "self": "How much do YOU like trying new foods?",
+   "low": "Same food forever",
+   "high": "Feed me anything"
+  },
+  {
+   "id": "ht032",
+   "kid": true,
+   "text": "How good is {name} at remembering birthdays?",
+   "self": "How good are YOU at remembering birthdays?",
+   "low": "Whose birthday?",
+   "high": "Calendar brain"
+  },
+  {
+   "id": "ht033",
+   "kid": true,
+   "text": "How much would {name} enjoy swimming with dolphins?",
+   "self": "How much would YOU enjoy swimming with dolphins?",
+   "low": "No splashing",
+   "high": "Best day ever"
+  },
+  {
+   "id": "ht034",
+   "kid": true,
+   "text": "How much does {name} love pancakes?",
+   "self": "How much do YOU love pancakes?",
+   "low": "Toast please",
+   "high": "Pancake tower"
+  },
+  {
+   "id": "ht035",
+   "kid": true,
+   "text": "How good is {name} at being quiet in a library?",
+   "self": "How good are YOU at being quiet in a library?",
+   "low": "Loud whisperer",
+   "high": "Silent ninja"
+  },
+  {
+   "id": "ht036",
+   "kid": true,
+   "text": "How much does {name} like rainy days?",
+   "self": "How much do YOU like rainy days?",
+   "low": "Gloomy",
+   "high": "Puddle jumping time"
+  },
+  {
+   "id": "ht037",
+   "kid": true,
+   "text": "How much would {name} enjoy living in a treehouse?",
+   "self": "How much would YOU enjoy living in a treehouse?",
+   "low": "Too wobbly",
+   "high": "Move in today"
+  },
+  {
+   "id": "ht038",
+   "kid": true,
+   "text": "How good is {name} at video games?",
+   "self": "How good are YOU at video games?",
+   "low": "Pressing all the buttons",
+   "high": "High score holder"
+  },
+  {
+   "id": "ht039",
+   "kid": true,
+   "text": "How much does {name} like getting their picture taken?",
+   "self": "How much do YOU like getting your picture taken?",
+   "low": "Hide my face",
+   "high": "Strike a pose"
+  },
+  {
+   "id": "ht040",
+   "kid": true,
+   "text": "How much would {name} enjoy a pet snake?",
+   "self": "How much would YOU enjoy a pet snake?",
+   "low": "Absolutely not",
+   "high": "Ssssuper fun"
+  },
+  {
+   "id": "ht041",
+   "kid": false,
+   "text": "How much does {name} need coffee in the morning?",
+   "self": "How much do YOU need coffee in the morning?",
+   "low": "Never touch it",
+   "high": "Don't talk to me yet"
+  },
+  {
+   "id": "ht042",
+   "kid": false,
+   "text": "How much does {name} love cleaning the kitchen?",
+   "self": "How much do YOU love cleaning the kitchen?",
+   "low": "Run away",
+   "high": "Sparkle mode"
+  },
+  {
+   "id": "ht043",
+   "kid": false,
+   "text": "How good is {name} at parallel parking?",
+   "self": "How good are YOU at parallel parking?",
+   "low": "Circle the block",
+   "high": "Perfect every time"
+  },
+  {
+   "id": "ht044",
+   "kid": false,
+   "text": "How much does {name} enjoy grocery shopping?",
+   "self": "How much do YOU enjoy grocery shopping?",
+   "low": "Total chore",
+   "high": "Fun field trip"
+  },
+  {
+   "id": "ht045",
+   "kid": false,
+   "text": "How good is {name} at following a recipe?",
+   "self": "How good are YOU at following a recipe?",
+   "low": "Smoke alarm chef",
+   "high": "Five-star kitchen"
+  },
+  {
+   "id": "ht046",
+   "kid": false,
+   "text": "How much does {name} like Monday mornings?",
+   "self": "How much do YOU like Monday mornings?",
+   "low": "Worst day",
+   "high": "Fresh start"
+  },
+  {
+   "id": "ht047",
+   "kid": false,
+   "text": "How good is {name} at assembling furniture?",
+   "self": "How good are YOU at assembling furniture?",
+   "low": "Extra screws left",
+   "high": "Instructions not needed"
+  },
+  {
+   "id": "ht048",
+   "kid": false,
+   "text": "How much does {name} enjoy mowing the lawn?",
+   "self": "How much do YOU enjoy mowing the lawn?",
+   "low": "Let it grow",
+   "high": "Lawn artist"
+  },
+  {
+   "id": "ht049",
+   "kid": false,
+   "text": "How likely is {name} to fall asleep during a movie?",
+   "self": "How likely are YOU to fall asleep during a movie?",
+   "low": "Wide awake",
+   "high": "Asleep before the title"
+  },
+  {
+   "id": "ht050",
+   "kid": false,
+   "text": "How much does {name} love a tidy junk drawer?",
+   "self": "How much do YOU love a tidy junk drawer?",
+   "low": "Chaos is fine",
+   "high": "Labeled and sorted"
+  }
+ ]
+}

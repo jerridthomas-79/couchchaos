@@ -10,9 +10,11 @@ import { canConnect, netMode } from '../net';
 import { MAX_PLAYERS, MIN_PLAYERS, type PlayerPublic } from '../net/protocol';
 import { displayJoinUrl, joinUrl, onLocalhost } from '../lib/joinUrl';
 import { devToolsEnabled } from '../lib/dev';
+import { HostGame } from '../game/views/HostGame';
 
 export function HostScreen() {
   const ctl = useMemo(() => new HostController(), []);
+  if (devToolsEnabled()) (window as unknown as { __host: HostController }).__host = ctl;
   const v = useStore(ctl.view);
   const { room } = v;
 
@@ -42,13 +44,12 @@ export function HostScreen() {
   if (!canConnect()) body = <Message title="Almost ready!" text="Supabase isn’t configured. Add VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY to .env and restart." />;
   else if (v.status === 'error') body = <Message title="Uh oh" text={v.error ?? 'Something went wrong.'} retry />;
   else if (v.status === 'opening') body = <Message title="Opening a room…" text="" />;
-  else if (room.phase === 'starting')
+  else if (room.phase === 'game')
     body = (
-      <div class="host-center">
-        <h1 class="host-big">Get ready!</h1>
-        <p class="host-sub">The game engine arrives in Phase 3.</p>
-        <button class="btn" onClick={() => ctl.backToLobby()}>Back to lobby</button>
-      </div>
+      <>
+        <HostGame room={room} />
+        <button class="host-end" onClick={() => confirm('End this game and go back to the lobby?') && ctl.backToLobby()}>End game</button>
+      </>
     );
   else body = <Lobby ctl={ctl} justJoined={v.justJoined} />;
 
