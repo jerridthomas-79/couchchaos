@@ -13,7 +13,7 @@ npm run dev          # serves on your LAN (--host); open the "Network" URL on th
 
 Routes: `#/host` (TV screen), `#/` (phone join screen), `#/assets` (asset preview).
 
-Realtime runs on Supabase (Broadcast + Presence, no tables). The public URL + publishable key are in `.env.production`; a git-ignored `.env` can override them locally.
+Realtime runs on Supabase (Broadcast + Presence, no tables). The public URL + publishable key are in `.env`; a git-ignored `.env.local` can override them.
 
 **Offline test mode:** add `?net=local` to every tab (e.g. `/?net=local#/host` plus a few `/?net=local#/` tabs). Tabs in one browser talk to each other directly, no server needed. Add `&dev=1` on the host for the bot-player buttons (they're always on in `npm run dev`).
 
