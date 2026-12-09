@@ -2,7 +2,7 @@
 
 An original, family-friendly party game for game night. The TV shows the game and everyone plays from their phone browser (no app install).
 
-> Work in progress. Phase 1 (scaffold + asset system) is done. The full README (setup, deploy, adding prompts) comes in Phase 7.
+> Work in progress. Phases 1–2 (scaffold, asset system, lobby) are done. The full README (setup, deploy, adding prompts) comes in Phase 7.
 
 ## Quick start
 
@@ -12,6 +12,10 @@ npm run dev          # serves on your LAN (--host); open the "Network" URL on th
 ```
 
 Routes: `#/host` (TV screen), `#/` (phone join screen), `#/assets` (asset preview).
+
+Realtime runs on Supabase (Broadcast + Presence, no tables). The public URL + publishable key are in `.env.production`; a git-ignored `.env` can override them locally.
+
+**Offline test mode:** add `?net=local` to every tab (e.g. `/?net=local#/host` plus a few `/?net=local#/` tabs). Tabs in one browser talk to each other directly, no server needed. Add `&dev=1` on the host for the bot-player buttons (they're always on in `npm run dev`).
 
 ## Assets
 
