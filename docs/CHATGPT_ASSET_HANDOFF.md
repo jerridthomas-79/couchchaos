@@ -2,42 +2,48 @@
 
 # Couch Chaos: art brief for ChatGPT
 
-You are the illustrator for **Couch Chaos**, an original, family-friendly party game. Players use their phones as controllers and the game is shown on a TV. I will ask you to render image assets by **asset ID**. Everything you need is in this document. Follow it exactly: the game loads these files by name, so the filename, pixel size and transparency must match the spec.
+You are the art director for **Couch Chaos**, an original, family-friendly party game. Players use their phones as controllers and the game is shown on a TV. All 28 assets are **approved and locked**: the files in `public/assets/` are the reference. From here I only ask for targeted fixes by **asset ID**. Follow this document exactly: the game loads these files by name, so the filename, pixel size and transparency must match the spec.
 
 This is an ORIGINAL game. Do not imitate the characters, logos, art or layouts of any existing commercial party game, cartoon or brand.
 
 ## How we work
 
-1. I'll say **"Render: <asset IDs>"** (for example "Render: avatar_01, avatar_02") or **"Re-render avatar_03: make him less grumpy"**.
-2. You return **one PNG per asset**, named exactly as the spec's filename (for example `avatar_03.png`).
+1. I'll say **"Fix <asset ID>: <note>"** (for example "Fix crown: make the center gem a little bigger").
+2. You return **one PNG per asset**, named exactly as the spec's filename (for example `crown.png`), changing ONLY what the note asks and keeping everything else identical to the approved file.
 3. When you deliver a batch, end with a list of the asset IDs you delivered and anything you couldn't do exactly (for example a different pixel size).
-4. I drop the files into the matching `public/assets/` folder, overwriting the placeholder, and run `npm run assets:check`. If it fails (wrong size, no transparency, too big) I run `npm run assets:fit` or ask you to re-render.
+4. I drop the files into the matching `public/assets/` folder, overwriting the old file, and run `npm run assets:check`. If it fails (wrong size, no transparency, too big) I run `npm run assets:fit` or ask you to re-render.
 5. I mark the asset final with `npm run assets:mark <id>` (which bumps its version so phones fetch the new art) and commit.
 
 ## Style guide
 
-- Look: chunky "sticker" cartoon style, thick dark outline (#1B1530, consistent weight), flat colors with ONE soft cel shadow per shape, a small white highlight. Playful, slightly retro 1970s game-show energy. Clean vector feel, no gradients except backgrounds, no photorealism, no 3D render look.
-- Palette: Grape #4B2A86, Hot Pink #FF4F9A, Tangerine #FF8A3D, Sunny #FFD23F, Mint #3DDC97, Sky #3FA9F5, Cream #FFF4E0, Ink #1B1530
-- Backgrounds: bold shapes, rays, subtle halftone dots. Keep the center calmer for UI. Darker overall (Grape/Ink based) so cream UI text pops.
-- Characters: big expressive eyes, simple shapes, readable at 96px, nothing scary, all kid-safe.
+- Look (matches the approved art): bright, glossy, dimensional cartoon with soft painterly shading and warm highlights; characters have a fuzzy, felt-and-yarn texture. Playful 1970s game-show energy: gold trim, marquee bulbs, sunbursts, sparkles. Cheerful and kid-safe; no photorealism, no dark or gritty tones.
+- UI palette (the game's buttons, text and borders use these): Grape #4B2A86, Hot Pink #FF4F9A, Tangerine #FF8A3D, Sunny #FFD23F, Mint #3DDC97, Sky #3FA9F5, Cream #FFF4E0, Ink #1B1530. Art may go richer, but must sit happily on Grape/Ink backgrounds next to these colors.
+- Backgrounds: deep purple stage with rays, halftone dots and small sparkle doodles at the edges. Keep the center calm for the UI.
+- Characters: chest-up portraits on rounded-square color placards (sunburst rays, cream rim), transparent outside the placard, readable at 96px, nothing scary, all kid-safe.
 - NO text, letters or numbers in any image except brand/logo.png and brand/share.png.
 - No resemblance to existing commercial game characters or brands.
+- **Approved art is locked.** Never redesign, restyle or recolor an approved asset unless I ask for a specific fix. Each asset's "Original brief" below is kept for history; where it differs from the approved file (e.g. the old flat-sticker wording), the approved file wins.
 
-Avatars are APPROVED AND LOCKED (painterly, fuzzy felt-and-yarn portraits on rounded color placards). Do not redesign or restyle them; the sticker style above applies to all other assets. Lilac #A98BEB is used only for confetti_06.
+## Locked geometry (the game's layout depends on these)
+
+- `meter`: 11 evenly spaced ticks, the 0 tick at x=360 and the 10 tick at x=1040 of the 1400-px canvas. Any re-render must keep those exact positions.
+- `card_frame`: the central 600×300 area must stay fully transparent.
+- `title_hottake`, `title_fakeout`, `title_doodledash`: the top quarter must stay transparent.
+- `podium`: three flat, empty tops in the 2-1-3 layout (avatars stand on them in code).
 
 ## Rendering rules
 
 - Output PNG at the EXACT pixel size listed. If the image tool can't hit the size, render larger at the same aspect ratio, and I'll resize.
 - Transparent assets: a true transparent background, no white box, no drop shadow onto the background, subject centered with padding.
-- Match the style guide and palette exactly. Keep characters consistent across re-renders (same shapes, colors, outline weight).
+- Match the approved file exactly in style, colors, framing and scale. Keep characters on-model.
 - Keep the filename exactly as listed, so the game picks it up with no code changes.
 - One asset per image. When doing a batch, list which asset IDs were delivered.
 
 ## Update / re-render workflow
 
-1. I paste CHATGPT_ASSET_HANDOFF.md into ChatGPT and say "Render: <asset IDs>" or "Re-render avatar_03: make him less grumpy".
+1. I paste CHATGPT_ASSET_HANDOFF.md into ChatGPT and say "Fix <asset ID>: <note>".
 2. ChatGPT returns PNGs named exactly per the manifest.
-3. I drop them into the matching public/assets/ folder, overwriting the placeholder.
+3. I drop them into the matching public/assets/ folder, overwriting the old file.
 4. I run `npm run assets:check`, then fix or resize anything that fails. `npm run assets:fit` auto-resizes or pads an image to the manifest size and preserves transparency.
 5. I set status "final" and bump the version in the manifest (or run `npm run assets:mark <id>`), then commit.
 6. The app cache-busts assets using the manifest version (`?v=`), so phones get the new art.
@@ -56,9 +62,9 @@ public/assets/
 
 ## The 8 player characters
 
-All front-facing, full body, same scale, centered, with ~8% padding, and each one has a distinct dominant color. Render them as a consistent family: same outline weight, same eye style, same proportions of head to body.
+Approved and locked: chest-up portraits on rounded-square color placards, same scale and framing. The color is the game's name border for that character (close to its placard color).
 
-| # | ID | Name | Dominant color | Description |
+| # | ID | Name | Border color | Description |
 |---|---|---|---|---|
 | 01 | `avatar_01` | Toasty | Butter #F2BC6A | a curly-haired kid with a backwards cream cap and a cozy cream hoodie with a little toast patch, laughing and throwing a peace sign; warm Butter placard |
 | 02 | `avatar_02` | Crazy Uncle | Tangerine #F7962D | a wild-haired grey-bearded uncle in an orange headband, orange sunglasses and a flower-print shirt, beaded bracelets, double finger-guns; Tangerine placard |
@@ -87,7 +93,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Host lobby header, finale, README
 - **What it is:** Game logo art with the words "Couch Chaos". The only in-game image allowed to contain text.
 - **Status:** final (v2)
-- **Prompt:** The "Couch Chaos" game logo. The words "Couch Chaos" in big, bouncy, chunky rounded hand-lettered display letters, Cream (#FFF4E0) fill with a thick Ink (#1B1530) outline and a Hot Pink (#FF4F9A) offset drop-block behind the letters. Behind the wordmark sits a squashy retro sofa in Tangerine (#FF8A3D) that looks like it is bouncing, with a few Sunny (#FFD23F) starbursts and Mint (#3DDC97) motion swooshes around it. Wide horizontal composition, wordmark is the hero and fully legible. Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Transparent background, nothing outside the logo shape, ~6% padding.
+- **Original brief (history; the approved file wins):** The "Couch Chaos" game logo. The words "Couch Chaos" in big, bouncy, chunky rounded hand-lettered display letters, Cream (#FFF4E0) fill with a thick Ink (#1B1530) outline and a Hot Pink (#FF4F9A) offset drop-block behind the letters. Behind the wordmark sits a squashy retro sofa in Tangerine (#FF8A3D) that looks like it is bouncing, with a few Sunny (#FFD23F) starbursts and Mint (#3DDC97) motion swooshes around it. Wide horizontal composition, wordmark is the hero and fully legible. Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Transparent background, nothing outside the logo shape, ~6% padding.
 
 #### `favicon`: favicon.png
 
@@ -97,7 +103,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Browser tab icon, home-screen icon
 - **What it is:** Simple icon version of the logo. No text.
 - **Status:** final (v2)
-- **Prompt:** App icon: the squashy Tangerine (#FF8A3D) retro sofa from the logo, seen from the front, bouncing, with one Sunny (#FFD23F) starburst at the top-right. Bold, simple, readable at 32px. Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. NO letters or text. Transparent background, centered, ~8% padding.
+- **Original brief (history; the approved file wins):** App icon: the squashy Tangerine (#FF8A3D) retro sofa from the logo, seen from the front, bouncing, with one Sunny (#FFD23F) starburst at the top-right. Bold, simple, readable at 32px. Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. NO letters or text. Transparent background, centered, ~8% padding.
 
 #### `share`: share.png
 
@@ -107,7 +113,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Social link preview (og:image)
 - **What it is:** Social preview image. May contain the words "Couch Chaos".
 - **Status:** final (v2)
-- **Prompt:** Social share banner. Dark Grape (#4B2A86) background with bold Ink (#1B1530) sunburst rays and subtle halftone dots. Center: the "Couch Chaos" wordmark (same lettering as the logo: chunky rounded Cream letters, Ink outline, Hot Pink block shadow). Around it, a few of the player characters peeking in from the edges: a toast slice, a pickle in sneakers, a thundercloud, a gumball machine. Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Fully opaque, no transparency. The only text allowed is "Couch Chaos".
+- **Original brief (history; the approved file wins):** Social share banner. Dark Grape (#4B2A86) background with bold Ink (#1B1530) sunburst rays and subtle halftone dots. Center: the "Couch Chaos" wordmark (same lettering as the logo: chunky rounded Cream letters, Ink outline, Hot Pink block shadow). Around it, a few of the player characters peeking in from the edges: a toast slice, a pickle in sneakers, a thundercloud, a gumball machine. Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Fully opaque, no transparency. The only text allowed is "Couch Chaos".
 
 ### backgrounds/
 
@@ -119,7 +125,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Host screen: lobby
 - **What it is:** Lobby backdrop with a calm, empty center area where the room code and QR code go.
 - **Status:** final (v2)
-- **Prompt:** TV lobby background, 16:9. Deep Grape (#4B2A86) to Ink (#1B1530) radial gradient (gradients are allowed in backgrounds only). Bold retro game-show sunburst rays in slightly lighter Grape radiating from the center, subtle Cream halftone dots in the corners, a few chunky Hot Pink, Sunny, Mint and Sky geometric shapes (stars, squiggles, circles) scattered near the edges only. The middle 60% of the image must be calm and low-detail: the room code and QR code go there. Stage-light glow at the top. No characters, NO text. Fully opaque.
+- **Original brief (history; the approved file wins):** TV lobby background, 16:9. Deep Grape (#4B2A86) to Ink (#1B1530) radial gradient (gradients are allowed in backgrounds only). Bold retro game-show sunburst rays in slightly lighter Grape radiating from the center, subtle Cream halftone dots in the corners, a few chunky Hot Pink, Sunny, Mint and Sky geometric shapes (stars, squiggles, circles) scattered near the edges only. The middle 60% of the image must be calm and low-detail: the room code and QR code go there. Stage-light glow at the top. No characters, NO text. Fully opaque.
 
 #### `bg_host_game`: host_game.png
 
@@ -129,7 +135,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Host screen: all gameplay, reveal and score screens
 - **What it is:** Calmer gameplay backdrop.
 - **Status:** final (v2)
-- **Prompt:** TV gameplay background, 16:9, calmer than the lobby. Mostly flat dark Ink (#1B1530) to Grape (#4B2A86) vertical gradient, very soft wide sunburst rays at low contrast, a faint halftone dot texture, and a thin row of tiny Sunny marquee-bulb dots along the top and bottom edges. Low contrast everywhere so big Cream text and cards read clearly on top. No characters, NO text. Fully opaque.
+- **Original brief (history; the approved file wins):** TV gameplay background, 16:9, calmer than the lobby. Mostly flat dark Ink (#1B1530) to Grape (#4B2A86) vertical gradient, very soft wide sunburst rays at low contrast, a faint halftone dot texture, and a thin row of tiny Sunny marquee-bulb dots along the top and bottom edges. Low contrast everywhere so big Cream text and cards read clearly on top. No characters, NO text. Fully opaque.
 
 #### `bg_phone`: phone.png
 
@@ -139,7 +145,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Phone controller: every screen
 - **What it is:** Subtle, low-contrast phone backdrop so UI reads on top.
 - **Status:** final (v2)
-- **Prompt:** Phone background, portrait 9:16. Flat dark Grape (#4B2A86) with a very subtle, low-contrast pattern of tiny halftone dots and a few faint, oversized soft sunburst rays from the top. Must be quiet: buttons and text sit on top. Nothing important near the edges. No characters, NO text. Fully opaque.
+- **Original brief (history; the approved file wins):** Phone background, portrait 9:16. Flat dark Grape (#4B2A86) with a very subtle, low-contrast pattern of tiny halftone dots and a few faint, oversized soft sunburst rays from the top. Must be quiet: buttons and text sit on top. Nothing important near the edges. No characters, NO text. Fully opaque.
 
 ### avatars/
 
@@ -151,7 +157,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Lobby, join picker, phone header, scores, podium
 - **What it is:** Player character 01: Toasty. Placard color Butter (#F2BC6A).
 - **Status:** final (v2)
-- **Prompt:** Original kid-friendly character "Toasty": a curly-haired kid with a backwards cream cap and a cozy cream hoodie with a little toast patch, laughing and throwing a peace sign; warm Butter placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
+- **Original brief (history; the approved file wins):** Original kid-friendly character "Toasty": a curly-haired kid with a backwards cream cap and a cozy cream hoodie with a little toast patch, laughing and throwing a peace sign; warm Butter placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
 
 #### `avatar_02`: avatar_02.png
 
@@ -161,7 +167,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Lobby, join picker, phone header, scores, podium
 - **What it is:** Player character 02: Crazy Uncle. Placard color Tangerine (#F7962D).
 - **Status:** final (v2)
-- **Prompt:** Original kid-friendly character "Crazy Uncle": a wild-haired grey-bearded uncle in an orange headband, orange sunglasses and a flower-print shirt, beaded bracelets, double finger-guns; Tangerine placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
+- **Original brief (history; the approved file wins):** Original kid-friendly character "Crazy Uncle": a wild-haired grey-bearded uncle in an orange headband, orange sunglasses and a flower-print shirt, beaded bracelets, double finger-guns; Tangerine placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
 
 #### `avatar_03`: avatar_03.png
 
@@ -171,7 +177,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Lobby, join picker, phone header, scores, podium
 - **What it is:** Player character 03: Boffy Hoodie Kid. Placard color Sky (#3FA9F5).
 - **Status:** final (v2)
-- **Prompt:** Original kid-friendly character "Boffy Hoodie Kid": a dark-haired kid in a fuzzy blue sloth-ear hoodie with a sloth patch, fists up in excitement; Sky-blue placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
+- **Original brief (history; the approved file wins):** Original kid-friendly character "Boffy Hoodie Kid": a dark-haired kid in a fuzzy blue sloth-ear hoodie with a sloth patch, fists up in excitement; Sky-blue placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
 
 #### `avatar_04`: avatar_04.png
 
@@ -181,7 +187,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Lobby, join picker, phone header, scores, podium
 - **What it is:** Player character 04: Rockstar. Placard color Hot Pink (#EA416A).
 - **Status:** final (v2)
-- **Prompt:** Original kid-friendly character "Rockstar": a spiky blond kid in pink sunglasses and a pink hoodie with a yellow lightning bolt, pointing finger-guns; Hot Pink placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
+- **Original brief (history; the approved file wins):** Original kid-friendly character "Rockstar": a spiky blond kid in pink sunglasses and a pink hoodie with a yellow lightning bolt, pointing finger-guns; Hot Pink placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
 
 #### `avatar_05`: avatar_05.png
 
@@ -191,7 +197,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Lobby, join picker, phone header, scores, podium
 - **What it is:** Player character 05: Dreamer. Placard color Purple (#B579DD).
 - **Status:** final (v2)
-- **Prompt:** Original kid-friendly character "Dreamer": a purple-haired girl in a pink cat-ear beanie with a star clip and a starry jacket, rock-on hand and a guitar; Purple placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
+- **Original brief (history; the approved file wins):** Original kid-friendly character "Dreamer": a purple-haired girl in a pink cat-ear beanie with a star clip and a starry jacket, rock-on hand and a guitar; Purple placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
 
 #### `avatar_06`: avatar_06.png
 
@@ -201,7 +207,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Lobby, join picker, phone header, scores, podium
 - **What it is:** Player character 06: Kind Mom. Placard color Teal (#33ABA2).
 - **Status:** final (v2)
-- **Prompt:** Original kid-friendly character "Kind Mom": a curly blonde mom with sunglasses on her head, denim vest with a sunflower pin, beaded bracelets, chin in hand and beaming; Teal placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
+- **Original brief (history; the approved file wins):** Original kid-friendly character "Kind Mom": a curly blonde mom with sunglasses on her head, denim vest with a sunflower pin, beaded bracelets, chin in hand and beaming; Teal placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
 
 #### `avatar_07`: avatar_07.png
 
@@ -211,7 +217,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Lobby, join picker, phone header, scores, podium
 - **What it is:** Player character 07: Goofy Dad. Placard color Denim (#4F7FD6).
 - **Status:** final (v2)
-- **Prompt:** Original kid-friendly character "Goofy Dad": a bearded dad in an orange cap, grey hoodie and plaid flannel, big grin and a thumbs-up; deep Denim-blue placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
+- **Original brief (history; the approved file wins):** Original kid-friendly character "Goofy Dad": a bearded dad in an orange cap, grey hoodie and plaid flannel, big grin and a thumbs-up; deep Denim-blue placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
 
 #### `avatar_08`: avatar_08.png
 
@@ -221,7 +227,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Lobby, join picker, phone header, scores, podium
 - **What it is:** Player character 08: Boffy. Placard color Sunny (#FFC94A).
 - **Status:** final (v2)
-- **Prompt:** Original kid-friendly character "Boffy": a fuzzy blue sloth in a little orange hoodie with a sloth patch, arms up cheering; golden Sunny placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
+- **Original brief (history; the approved file wins):** Original kid-friendly character "Boffy": a fuzzy blue sloth in a little orange hoodie with a sloth patch, arms up cheering; golden Sunny placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
 
 ### minigames/
 
@@ -233,7 +239,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Host: Hot Take Meter round intro card
 - **What it is:** Title card illustration for Hot Take Meter (the title is rendered in code, not in the image).
 - **Status:** final (v2)
-- **Prompt:** Title-card scene for a mini-game about guessing how much someone likes something on a 0-10 scale. A big chunky retro gauge/dial with a needle swinging toward the red-hot end, little flames and steam puffs coming off it, a spotlight beam from above, Sunny and Hot Pink sparkles. Leave the top ~25% fairly empty (the title text goes there in code). Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. NO text or numbers. Transparent background.
+- **Original brief (history; the approved file wins):** Title-card scene for a mini-game about guessing how much someone likes something on a 0-10 scale. A big chunky retro gauge/dial with a needle swinging toward the red-hot end, little flames and steam puffs coming off it, a spotlight beam from above, Sunny and Hot Pink sparkles. Leave the top ~25% fairly empty (the title text goes there in code). Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. NO text or numbers. Transparent background.
 
 #### `title_fakeout`: fakeout_title.png
 
@@ -243,7 +249,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Host: Fake Out round intro card
 - **What it is:** Title card illustration for Fake Out (bluffing with fake answers).
 - **Status:** final (v2)
-- **Prompt:** Title-card scene for a bluffing mini-game: a cheeky pair of novelty disguise glasses with a big nose and bushy mustache floating in front of a stack of question-mark-shaped cards (use blank cards and a "?" shape made from curvy lines, not a typed character), a magnifying glass, and Sky and Mint sparkles. Leave the top ~25% fairly empty for the title in code. Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. NO text, letters or numbers. Transparent background.
+- **Original brief (history; the approved file wins):** Title-card scene for a bluffing mini-game: a cheeky pair of novelty disguise glasses with a big nose and bushy mustache floating in front of a stack of question-mark-shaped cards (use blank cards and a "?" shape made from curvy lines, not a typed character), a magnifying glass, and Sky and Mint sparkles. Leave the top ~25% fairly empty for the title in code. Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. NO text, letters or numbers. Transparent background.
 
 #### `title_doodledash`: doodledash_title.png
 
@@ -253,7 +259,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Host: Doodle Dash round intro card
 - **What it is:** Title card illustration for Doodle Dash (drawing game).
 - **Status:** final (v2)
-- **Prompt:** Title-card scene for a fast drawing mini-game: a chunky pencil and a fat crayon zooming across the frame leaving loopy Hot Pink, Sky and Sunny scribble trails, a stopwatch with motion lines, a paper sheet flying. Leave the top ~25% fairly empty for the title in code. Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. NO text or numbers. Transparent background.
+- **Original brief (history; the approved file wins):** Title-card scene for a fast drawing mini-game: a chunky pencil and a fat crayon zooming across the frame leaving loopy Hot Pink, Sky and Sunny scribble trails, a stopwatch with motion lines, a paper sheet flying. Leave the top ~25% fairly empty for the title in code. Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. NO text or numbers. Transparent background.
 
 ### ui/
 
@@ -265,7 +271,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Host: finale screen
 - **What it is:** Empty 3-step podium (2nd, 1st, 3rd from left to right).
 - **Status:** final (v2)
-- **Prompt:** A chunky retro game-show winners podium with three blocks: center tallest, left medium, right shortest (classic 2-1-3 layout). Blocks in Grape, Hot Pink and Sky with Cream tops, Sunny marquee bulbs along the front edges. The tops must be flat and empty (avatars stand on them in code). Leave the block fronts plain: NO numbers or text (place numbers are rendered in code). Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Transparent background.
+- **Original brief (history; the approved file wins):** A chunky retro game-show winners podium with three blocks: center tallest, left medium, right shortest (classic 2-1-3 layout). Blocks in Grape, Hot Pink and Sky with Cream tops, Sunny marquee bulbs along the front edges. The tops must be flat and empty (avatars stand on them in code). Leave the block fronts plain: NO numbers or text (place numbers are rendered in code). Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Transparent background.
 
 #### `meter`: meter.png
 
@@ -275,7 +281,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Host: Hot Take Meter reveal
 - **What it is:** Horizontal 0-10 gauge track. No numbers (ticks and labels are rendered in code).
 - **Status:** final (v2)
-- **Prompt:** A wide horizontal gauge track, like a chunky retro thermometer lying on its side: a rounded capsule with a thick Ink outline, filled with a smooth left-to-right color ramp Sky -> Mint -> Sunny -> Tangerine -> Hot Pink. 11 evenly spaced small tick notches along the bottom edge (the first tick at the far left inner edge, the last at the far right inner edge). NO numbers, no needle, no text. The track fills ~92% of the width and is vertically centered. Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Transparent background.
+- **Original brief (history; the approved file wins):** A wide horizontal gauge track, like a chunky retro thermometer lying on its side: a rounded capsule with a thick Ink outline, filled with a smooth left-to-right color ramp Sky -> Mint -> Sunny -> Tangerine -> Hot Pink. 11 evenly spaced small tick notches along the bottom edge. LOCKED: the 0 tick at x=360 and the 10 tick at x=1040 of the 1400-px canvas (the game positions numbers and guesses from these). NO numbers, no needle, no text. Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Transparent background.
 
 #### `card_frame`: card_frame.png
 
@@ -285,7 +291,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Host: answer cards, drawing frames
 - **What it is:** Frame for answers and drawings. The inner area must be empty/transparent so content shows through.
 - **Status:** final (v2)
-- **Prompt:** A chunky rectangular frame with rounded corners, like a retro TV-show answer card: thick Ink (#1B1530) outer outline, a Cream (#FFF4E0) border band about 7% of the card width thick, a thin Hot Pink inner pinstripe, small Sunny bolts at the four corners. The INSIDE of the frame must be fully transparent (content is shown through it in code). Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. NO text. Transparent background outside the frame.
+- **Original brief (history; the approved file wins):** A chunky rectangular frame with rounded corners, like a retro TV-show answer card: thick Ink (#1B1530) outer outline, a Cream (#FFF4E0) border band about 7% of the card width thick, a thin Hot Pink inner pinstripe, small Sunny bolts at the four corners. The INSIDE of the frame must be fully transparent (content is shown through it in code). Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. NO text. Transparent background outside the frame.
 
 #### `crown`: crown.png
 
@@ -295,7 +301,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** VIP badge, winner on podium
 - **What it is:** VIP and winner crown.
 - **Status:** final (v2)
-- **Prompt:** A chunky cartoon crown, Sunny (#FFD23F) gold with three rounded points, a Hot Pink gem in the middle and Mint gems on the sides, a small white highlight, slight playful tilt. Must read clearly at 48px. Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. NO text. Transparent background, centered, ~8% padding.
+- **Original brief (history; the approved file wins):** A chunky cartoon crown, Sunny (#FFD23F) gold with three rounded points, a Hot Pink gem in the middle and Mint gems on the sides, a small white highlight, slight playful tilt. Must read clearly at 48px. Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. NO text. Transparent background, centered, ~8% padding.
 
 ### fx/
 
@@ -307,7 +313,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Host: finale confetti, big reveals
 - **What it is:** Single confetti piece: Hot Pink (#FF4F9A) curly ribbon squiggle.
 - **Status:** final (v2)
-- **Prompt:** One single confetti piece: a Hot Pink (#FF4F9A) curly ribbon squiggle. Thin Ink outline (thinner than the characters, it is small), flat color, one tiny highlight. Centered, ~10% padding. NO text. Transparent background.
+- **Original brief (history; the approved file wins):** One single confetti piece: a Hot Pink (#FF4F9A) curly ribbon squiggle. Thin Ink outline (thinner than the characters, it is small), flat color, one tiny highlight. Centered, ~10% padding. NO text. Transparent background.
 
 #### `confetti_02`: confetti_02.png
 
@@ -317,7 +323,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Host: finale confetti, big reveals
 - **What it is:** Single confetti piece: Sunny (#FFD23F) five-point star.
 - **Status:** final (v2)
-- **Prompt:** One single confetti piece: a Sunny (#FFD23F) five-point star. Thin Ink outline (thinner than the characters, it is small), flat color, one tiny highlight. Centered, ~10% padding. NO text. Transparent background.
+- **Original brief (history; the approved file wins):** One single confetti piece: a Sunny (#FFD23F) five-point star. Thin Ink outline (thinner than the characters, it is small), flat color, one tiny highlight. Centered, ~10% padding. NO text. Transparent background.
 
 #### `confetti_03`: confetti_03.png
 
@@ -327,7 +333,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Host: finale confetti, big reveals
 - **What it is:** Single confetti piece: Mint (#3DDC97) small rounded rectangle strip, slightly twisted.
 - **Status:** final (v2)
-- **Prompt:** One single confetti piece: a Mint (#3DDC97) small rounded rectangle strip, slightly twisted. Thin Ink outline (thinner than the characters, it is small), flat color, one tiny highlight. Centered, ~10% padding. NO text. Transparent background.
+- **Original brief (history; the approved file wins):** One single confetti piece: a Mint (#3DDC97) small rounded rectangle strip, slightly twisted. Thin Ink outline (thinner than the characters, it is small), flat color, one tiny highlight. Centered, ~10% padding. NO text. Transparent background.
 
 #### `confetti_04`: confetti_04.png
 
@@ -337,7 +343,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Host: finale confetti, big reveals
 - **What it is:** Single confetti piece: Sky (#3FA9F5) circle dot.
 - **Status:** final (v2)
-- **Prompt:** One single confetti piece: a Sky (#3FA9F5) circle dot. Thin Ink outline (thinner than the characters, it is small), flat color, one tiny highlight. Centered, ~10% padding. NO text. Transparent background.
+- **Original brief (history; the approved file wins):** One single confetti piece: a Sky (#3FA9F5) circle dot. Thin Ink outline (thinner than the characters, it is small), flat color, one tiny highlight. Centered, ~10% padding. NO text. Transparent background.
 
 #### `confetti_05`: confetti_05.png
 
@@ -347,7 +353,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Host: finale confetti, big reveals
 - **What it is:** Single confetti piece: Tangerine (#FF8A3D) triangle.
 - **Status:** final (v2)
-- **Prompt:** One single confetti piece: a Tangerine (#FF8A3D) triangle. Thin Ink outline (thinner than the characters, it is small), flat color, one tiny highlight. Centered, ~10% padding. NO text. Transparent background.
+- **Original brief (history; the approved file wins):** One single confetti piece: a Tangerine (#FF8A3D) triangle. Thin Ink outline (thinner than the characters, it is small), flat color, one tiny highlight. Centered, ~10% padding. NO text. Transparent background.
 
 #### `confetti_06`: confetti_06.png
 
@@ -357,7 +363,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Host: finale confetti, big reveals
 - **What it is:** Single confetti piece: Grape-Lilac (#A98BEB) zigzag strip.
 - **Status:** final (v2)
-- **Prompt:** One single confetti piece: a Grape-Lilac (#A98BEB) zigzag strip. Thin Ink outline (thinner than the characters, it is small), flat color, one tiny highlight. Centered, ~10% padding. NO text. Transparent background.
+- **Original brief (history; the approved file wins):** One single confetti piece: a Grape-Lilac (#A98BEB) zigzag strip. Thin Ink outline (thinner than the characters, it is small), flat color, one tiny highlight. Centered, ~10% padding. NO text. Transparent background.
 
 #### `sparkle`: sparkle.png
 
@@ -367,7 +373,7 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Used in:** Host + phone: correct answers, score pops
 - **What it is:** Four-point sparkle/twinkle.
 - **Status:** final (v2)
-- **Prompt:** A single four-point twinkle sparkle, Cream (#FFF4E0) center fading to Sunny (#FFD23F) points, thin Ink outline, tiny secondary sparkle at its upper right. Centered, ~10% padding. NO text. Transparent background.
+- **Original brief (history; the approved file wins):** A single four-point twinkle sparkle, Cream (#FFF4E0) center fading to Sunny (#FFD23F) points, thin Ink outline, tiny secondary sparkle at its upper right. Centered, ~10% padding. NO text. Transparent background.
 
 ---
 Palette quick reference: Grape #4B2A86, Hot Pink #FF4F9A, Tangerine #FF8A3D, Sunny #FFD23F, Mint #3DDC97, Sky #3FA9F5, Cream #FFF4E0, Ink #1B1530.

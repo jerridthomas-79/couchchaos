@@ -246,7 +246,7 @@
       "status": "final",
       "version": 2,
       "description": "Horizontal 0-10 gauge track. No numbers (ticks and labels are rendered in code).",
-      "prompt": "A wide horizontal gauge track, like a chunky retro thermometer lying on its side: a rounded capsule with a thick Ink outline, filled with a smooth left-to-right color ramp Sky -> Mint -> Sunny -> Tangerine -> Hot Pink. 11 evenly spaced small tick notches along the bottom edge (the first tick at the far left inner edge, the last at the far right inner edge). NO numbers, no needle, no text. The track fills ~92% of the width and is vertically centered. Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Transparent background."
+      "prompt": "A wide horizontal gauge track, like a chunky retro thermometer lying on its side: a rounded capsule with a thick Ink outline, filled with a smooth left-to-right color ramp Sky -> Mint -> Sunny -> Tangerine -> Hot Pink. 11 evenly spaced small tick notches along the bottom edge. LOCKED: the 0 tick at x=360 and the 10 tick at x=1040 of the 1400-px canvas (the game positions numbers and guesses from these). NO numbers, no needle, no text. Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Transparent background."
     },
     {
       "id": "card_frame",

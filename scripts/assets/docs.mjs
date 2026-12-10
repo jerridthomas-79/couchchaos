@@ -49,42 +49,48 @@ let h = `${GEN}
 
 # Couch Chaos: art brief for ChatGPT
 
-You are the illustrator for **Couch Chaos**, an original, family-friendly party game. Players use their phones as controllers and the game is shown on a TV. I will ask you to render image assets by **asset ID**. Everything you need is in this document. Follow it exactly: the game loads these files by name, so the filename, pixel size and transparency must match the spec.
+You are the art director for **Couch Chaos**, an original, family-friendly party game. Players use their phones as controllers and the game is shown on a TV. All 28 assets are **approved and locked**: the files in \`public/assets/\` are the reference. From here I only ask for targeted fixes by **asset ID**. Follow this document exactly: the game loads these files by name, so the filename, pixel size and transparency must match the spec.
 
 This is an ORIGINAL game. Do not imitate the characters, logos, art or layouts of any existing commercial party game, cartoon or brand.
 
 ## How we work
 
-1. I'll say **"Render: <asset IDs>"** (for example "Render: avatar_01, avatar_02") or **"Re-render avatar_03: make him less grumpy"**.
-2. You return **one PNG per asset**, named exactly as the spec's filename (for example \`avatar_03.png\`).
+1. I'll say **"Fix <asset ID>: <note>"** (for example "Fix crown: make the center gem a little bigger").
+2. You return **one PNG per asset**, named exactly as the spec's filename (for example \`crown.png\`), changing ONLY what the note asks and keeping everything else identical to the approved file.
 3. When you deliver a batch, end with a list of the asset IDs you delivered and anything you couldn't do exactly (for example a different pixel size).
-4. I drop the files into the matching \`public/assets/\` folder, overwriting the placeholder, and run \`npm run assets:check\`. If it fails (wrong size, no transparency, too big) I run \`npm run assets:fit\` or ask you to re-render.
+4. I drop the files into the matching \`public/assets/\` folder, overwriting the old file, and run \`npm run assets:check\`. If it fails (wrong size, no transparency, too big) I run \`npm run assets:fit\` or ask you to re-render.
 5. I mark the asset final with \`npm run assets:mark <id>\` (which bumps its version so phones fetch the new art) and commit.
 
 ## Style guide
 
-- Look: chunky "sticker" cartoon style, thick dark outline (#1B1530, consistent weight), flat colors with ONE soft cel shadow per shape, a small white highlight. Playful, slightly retro 1970s game-show energy. Clean vector feel, no gradients except backgrounds, no photorealism, no 3D render look.
-- Palette: Grape #4B2A86, Hot Pink #FF4F9A, Tangerine #FF8A3D, Sunny #FFD23F, Mint #3DDC97, Sky #3FA9F5, Cream #FFF4E0, Ink #1B1530
-- Backgrounds: bold shapes, rays, subtle halftone dots. Keep the center calmer for UI. Darker overall (Grape/Ink based) so cream UI text pops.
-- Characters: big expressive eyes, simple shapes, readable at 96px, nothing scary, all kid-safe.
+- Look (matches the approved art): bright, glossy, dimensional cartoon with soft painterly shading and warm highlights; characters have a fuzzy, felt-and-yarn texture. Playful 1970s game-show energy: gold trim, marquee bulbs, sunbursts, sparkles. Cheerful and kid-safe; no photorealism, no dark or gritty tones.
+- UI palette (the game's buttons, text and borders use these): Grape #4B2A86, Hot Pink #FF4F9A, Tangerine #FF8A3D, Sunny #FFD23F, Mint #3DDC97, Sky #3FA9F5, Cream #FFF4E0, Ink #1B1530. Art may go richer, but must sit happily on Grape/Ink backgrounds next to these colors.
+- Backgrounds: deep purple stage with rays, halftone dots and small sparkle doodles at the edges. Keep the center calm for the UI.
+- Characters: chest-up portraits on rounded-square color placards (sunburst rays, cream rim), transparent outside the placard, readable at 96px, nothing scary, all kid-safe.
 - NO text, letters or numbers in any image except brand/logo.png and brand/share.png.
 - No resemblance to existing commercial game characters or brands.
+- **Approved art is locked.** Never redesign, restyle or recolor an approved asset unless I ask for a specific fix. Each asset's "Original brief" below is kept for history; where it differs from the approved file (e.g. the old flat-sticker wording), the approved file wins.
 
-Avatars are APPROVED AND LOCKED (painterly, fuzzy felt-and-yarn portraits on rounded color placards). Do not redesign or restyle them; the sticker style above applies to all other assets. Lilac #A98BEB is used only for confetti_06.
+## Locked geometry (the game's layout depends on these)
+
+- \`meter\`: 11 evenly spaced ticks, the 0 tick at x=360 and the 10 tick at x=1040 of the 1400-px canvas. Any re-render must keep those exact positions.
+- \`card_frame\`: the central 600×300 area must stay fully transparent.
+- \`title_hottake\`, \`title_fakeout\`, \`title_doodledash\`: the top quarter must stay transparent.
+- \`podium\`: three flat, empty tops in the 2-1-3 layout (avatars stand on them in code).
 
 ## Rendering rules
 
 - Output PNG at the EXACT pixel size listed. If the image tool can't hit the size, render larger at the same aspect ratio, and I'll resize.
 - Transparent assets: a true transparent background, no white box, no drop shadow onto the background, subject centered with padding.
-- Match the style guide and palette exactly. Keep characters consistent across re-renders (same shapes, colors, outline weight).
+- Match the approved file exactly in style, colors, framing and scale. Keep characters on-model.
 - Keep the filename exactly as listed, so the game picks it up with no code changes.
 - One asset per image. When doing a batch, list which asset IDs were delivered.
 
 ## Update / re-render workflow
 
-1. I paste CHATGPT_ASSET_HANDOFF.md into ChatGPT and say "Render: <asset IDs>" or "Re-render avatar_03: make him less grumpy".
+1. I paste CHATGPT_ASSET_HANDOFF.md into ChatGPT and say "Fix <asset ID>: <note>".
 2. ChatGPT returns PNGs named exactly per the manifest.
-3. I drop them into the matching public/assets/ folder, overwriting the placeholder.
+3. I drop them into the matching public/assets/ folder, overwriting the old file.
 4. I run \`npm run assets:check\`, then fix or resize anything that fails. \`npm run assets:fit\` auto-resizes or pads an image to the manifest size and preserves transparency.
 5. I set status "final" and bump the version in the manifest (or run \`npm run assets:mark <id>\`), then commit.
 6. The app cache-busts assets using the manifest version (\`?v=\`), so phones get the new art.
@@ -103,9 +109,9 @@ public/assets/
 
 ## The 8 player characters
 
-All front-facing, full body, same scale, centered, with ~8% padding, and each one has a distinct dominant color. Render them as a consistent family: same outline weight, same eye style, same proportions of head to body.
+Approved and locked: chest-up portraits on rounded-square color placards, same scale and framing. The color is the game's name border for that character (close to its placard color).
 
-| # | ID | Name | Dominant color | Description |
+| # | ID | Name | Border color | Description |
 |---|---|---|---|---|
 ${avatars.map((a, i) => `| ${String(i + 1).padStart(2, '0')} | \`${a.id}\` | ${a.name} | ${a.colorName} ${a.color} | ${esc(a.look)} |`).join('\n')}
 
@@ -126,7 +132,7 @@ for (const [cat, list] of byCat) {
     h += `- **Used in:** ${a.usedIn}\n`;
     h += `- **What it is:** ${a.description}\n`;
     h += `- **Status:** ${a.status} (v${a.version})\n`;
-    h += `- **Prompt:** ${a.prompt}\n\n`;
+    h += `- **Original brief (history; the approved file wins):** ${a.prompt}\n\n`;
   }
 }
 h += `---\nPalette quick reference: ${swatches}.\n`;
