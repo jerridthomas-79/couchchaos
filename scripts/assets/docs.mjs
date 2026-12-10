@@ -31,7 +31,7 @@ Source of truth: \`public/assets/manifest.json\`. Preview them all in the runnin
 | \`npm run assets:mark <id>\` | Sets status "final", bumps the version (cache-bust), regenerates these docs. \`-- --new\` marks all newly dropped-in art |
 | \`npm run assets:docs\` | Regenerates this file and \`CHATGPT_ASSET_HANDOFF.md\` |
 
-Size budget: logo, share image and backgrounds ≤ 800KB; avatars ≤ 700KB; everything else ≤ 300KB.
+Size budget: logo, share image, backgrounds and minigame titles ≤ 1500KB; podium ≤ 800KB; avatars ≤ 700KB; everything else ≤ 300KB.
 
 `;
 for (const [cat, list] of byCat) {

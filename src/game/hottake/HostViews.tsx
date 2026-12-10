@@ -34,8 +34,9 @@ export function HotTakeHostPlay({ r, players, deadline, totalMs }: { r: HotTakeP
 }
 
 // Meter track geometry on ui/meter.png: the 0 and 10 ticks sit at these fractions of the width.
-const METER_MIN = 0.06;
-const METER_MAX = 0.94;
+// Measured on the approved art: ticks at x=360 and x=1040 of 1400.
+const METER_MIN = 0.257;
+const METER_MAX = 0.743;
 const xFor = (v: number) => `${(METER_MIN + (v / 10) * (METER_MAX - METER_MIN)) * 100}%`;
 
 export function HotTakeHostReveal({ r, players }: { r: HotTakePublic; players: PlayerPublic[] }) {
