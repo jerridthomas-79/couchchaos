@@ -22,6 +22,8 @@ export interface PhoneView {
   busy: boolean;
   error: string;
   closedReason: string;
+  /** The closed screen can offer "Try again" (we lost the TV, but our seat may still be there). */
+  canRetry: boolean;
   /** Local-clock deadline for the current step's timer (null = no timer). */
   deadline: number | null;
   /** stepKey of the item we've submitted for (shows "locked in" before the host confirms). */
@@ -31,6 +33,8 @@ export interface PhoneView {
 const FIND_TIMEOUT_MS = 6000;
 const JOIN_TIMEOUT_MS = 6000;
 const HOST_LOST_GRACE_MS = 6000;
+/** No word from the TV for this long (while our own connection is fine) = the TV is gone. */
+const HOST_GONE_MS = 30_000;
 const SEAT_MAX_AGE_MS = 6 * 60 * 60 * 1000;
 
 export class PhoneController {
@@ -41,6 +45,7 @@ export class PhoneController {
   private hostLostTimer: number | undefined;
   private helloTimer: number | undefined;
   private retryTimer: number | undefined;
+  private lastStateAt = 0;
 
   constructor() {
     const urlRoom = normalizeRoomCode(roomFromUrl());
@@ -58,6 +63,7 @@ export class PhoneController {
       busy: false,
       error: '',
       closedReason: '',
+      canRetry: false,
       deadline: null,
       submittedFor: '',
     });
@@ -66,6 +72,31 @@ export class PhoneController {
     document.addEventListener('visibilitychange', this.onVisible);
     window.addEventListener('online', this.onVisible);
     window.addEventListener('pageshow', this.onVisible);
+    window.setInterval(() => this.checkHost(), 5000); // lives as long as the page
+  }
+
+  /** The TV broadcasts every few seconds. If it goes quiet while we're online, it probably closed or crashed. */
+  private checkHost() {
+    const v = this.v;
+    if (v.step !== 'seated' || v.conn !== 'connected' || document.visibilityState !== 'visible') return;
+    if (Date.now() - this.lastStateAt > HOST_GONE_MS) {
+      this.disconnect();
+      this.patch({
+        step: 'closed',
+        canRetry: true,
+        room: null,
+        me: null,
+        closedReason: 'We lost contact with the TV. If it’s still on, tap Try again.',
+      });
+    }
+  }
+
+  /** "Try again" after losing the TV: reconnect with the saved seat. */
+  retry() {
+    const seat = loadSeat();
+    if (!seat) return this.reset();
+    this.patch({ code: seat.room, canRetry: false, closedReason: '', error: '' });
+    void this.rejoin(seat.avatar);
   }
 
   get v() {
@@ -163,7 +194,7 @@ export class PhoneController {
   reset() {
     clearSeat();
     this.disconnect();
-    this.patch({ step: 'form', room: null, me: null, error: '', closedReason: '', code: '', playerId: randomId(12) });
+    this.patch({ step: 'form', room: null, me: null, error: '', closedReason: '', canRetry: false, code: '', playerId: randomId(12) });
   }
 
   // ---------------- internals ----------------
@@ -249,6 +280,7 @@ export class PhoneController {
   private onState(room: RoomState) {
     const cur = this.v.room;
     if (cur && cur.code === room.code && room.seq < cur.seq) return; // stale snapshot
+    this.lastStateAt = Date.now();
     const me = room.players.find((p) => p.id === this.v.playerId) ?? null;
     const patch: Partial<PhoneView> = { room, me, hostHere: true };
     // Timer: convert "ms left" into a local deadline; ignore tiny network jitter.
@@ -278,7 +310,7 @@ export class PhoneController {
   private onClosed(reason: string) {
     clearSeat();
     this.disconnect();
-    this.patch({ step: 'closed', closedReason: reason, room: null, me: null });
+    this.patch({ step: 'closed', closedReason: reason, canRetry: false, room: null, me: null });
   }
 
   private onVisible = () => {

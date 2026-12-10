@@ -1940,3 +1940,102 @@ body[data-route='assets'] {
   border: 3px solid var(--ink);
   background: linear-gradient(90deg, var(--pink) 0 40%, #fff 40%);
 }
+
+/* =================== polish: transitions, confetti, sound hint =================== */
+.step-in {
+  position: absolute;
+  inset: 0;
+  animation: step-in 0.4s ease both;
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+}
+.ph-step {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  animation: ph-step-in 0.3s ease both;
+}
+@keyframes ph-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 5;
+}
+.phone .confetti {
+  position: fixed;
+}
+.confetti-bit {
+  position: absolute;
+  top: -80px;
+  height: auto;
+  animation-name: confetti-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+@keyframes confetti-fall {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(var(--drift), 1300px) rotate(var(--rot));
+  }
+}
+.fo-sparkle {
+  position: absolute;
+  top: -34px;
+  right: -30px;
+  width: 96px;
+  height: 96px;
+  z-index: 2;
+  animation: fo-sparkle 1.6s ease-in-out calc(var(--t) + 0.3s) both;
+}
+@keyframes fo-sparkle {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-40deg);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.2) rotate(10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+.host-sound {
+  position: absolute;
+  right: 28px;
+  top: 24px;
+  z-index: 6;
+  font: 800 24px var(--font-head);
+  background: rgba(27, 21, 48, 0.85);
+  border: 3px solid var(--sunny);
+  color: var(--sunny);
+  border-radius: 999px;
+  padding: 6px 20px;
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+@keyframes pulse-soft {
+  50% {
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+}

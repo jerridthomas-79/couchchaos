@@ -1,5 +1,6 @@
 import { AssetImg } from '../../components/AssetImg';
 import { CountUp } from '../../components/CountUp';
+import { Confetti } from '../../components/Confetti';
 import { avatarById } from '../../content/avatars';
 import type { PlayerPublic, RoomState } from '../../net/protocol';
 import { CATALOG } from '../catalog';
@@ -134,6 +135,7 @@ function Finale({ players }: { players: PlayerPublic[] }) {
           ))}
         </div>
       )}
+      <Confetti count={90} size={56} delay={1.2} />
       <p class="finale-hint">{vip ? `${vip.name}, tap Play again on your phone!` : 'Thanks for playing!'}</p>
     </div>
   );

@@ -24,8 +24,9 @@ export function PhoneScreen() {
   else
     body = (
       <div class="ph-stack">
-        <Card title="Game over!" text={v.closedReason || 'The game has ended.'} />
-        <button class="btn btn-big" onClick={() => ctl.reset()}>Join another game</button>
+        <Card title={v.canRetry ? 'Where did the TV go?' : 'Game over!'} text={v.closedReason || 'The game has ended.'} />
+        {v.canRetry && <button class="btn btn-big" onClick={() => ctl.retry()}>Try again</button>}
+        <button class={`btn ${v.canRetry ? 'btn-ghost' : 'btn-big'}`} onClick={() => ctl.reset()}>Join another game</button>
       </div>
     );
 

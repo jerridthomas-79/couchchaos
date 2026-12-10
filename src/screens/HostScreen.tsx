@@ -11,12 +11,16 @@ import { MAX_PLAYERS, MIN_PLAYERS, type PlayerPublic } from '../net/protocol';
 import { displayJoinUrl, joinUrl, onLocalhost } from '../lib/joinUrl';
 import { devToolsEnabled } from '../lib/dev';
 import { HostGame } from '../game/views/HostGame';
+import { useHostSfx } from '../host/useHostSfx';
+import { sfx } from '../lib/sfx';
 
 export function HostScreen() {
   const ctl = useMemo(() => new HostController(), []);
-  if (devToolsEnabled()) (window as unknown as { __host: HostController }).__host = ctl;
+  if (devToolsEnabled()) Object.assign(window, { __host: ctl, __sfx: sfx });
   const v = useStore(ctl.view);
   const { room } = v;
+  useHostSfx(room);
+  const soundReady = useStore(sfx.ready);
 
   useEffect(() => {
     if (!canConnect()) return;
@@ -47,7 +51,9 @@ export function HostScreen() {
   else if (room.phase === 'game')
     body = (
       <>
-        <HostGame room={room} />
+        <div class="step-in" key={room.game?.stepKey}>
+          <HostGame room={room} />
+        </div>
         <button class="host-end" onClick={() => confirm('End this game and go back to the lobby?') && ctl.backToLobby()}>End game</button>
       </>
     );
@@ -58,6 +64,7 @@ export function HostScreen() {
       {body}
       {v.status === 'open' && v.conn !== 'connected' && <div class="host-conn">Reconnecting to the game server…</div>}
       {netMode() === 'local' && <div class="host-netbadge">LOCAL TEST MODE</div>}
+      {!soundReady && room.settings.sfxVolume > 0 && <div class="host-sound">🔇 Click anywhere on this screen to turn on sound</div>}
     </Stage>
   );
 }

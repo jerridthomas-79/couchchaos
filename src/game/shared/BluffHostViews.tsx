@@ -51,6 +51,7 @@ export function BluffRevealGrid({ rev, players, stamp, class: cls = '' }: {
             <div class="fo-card">
               <AssetImg id="card_frame" alt="" class="fo-card-frame" />
               <span>{o.text}</span>
+              {o.truth && <AssetImg id="sparkle" alt="" class="fo-sparkle" />}
             </div>
             <div class="fo-voters">
               {o.voters.map((id, i) => {

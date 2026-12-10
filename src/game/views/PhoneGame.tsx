@@ -1,5 +1,6 @@
 import { AssetImg } from '../../components/AssetImg';
 import { CountdownBar } from '../../components/Countdown';
+import { Confetti } from '../../components/Confetti';
 import type { PhoneController, PhoneView } from '../../phone/phoneController';
 import { CATALOG } from '../catalog';
 import { ordinal, standings } from '../standings';
@@ -58,6 +59,7 @@ export function PhoneGame({ ctl, v }: { ctl: PhoneController; v: PhoneView }) {
       const row = standings(room.players).find((r) => r.player.id === me.id);
       body = (
         <div class="ph-stack ph-result">
+          {row?.rank === 1 && <Confetti count={40} size={26} delay={0.5} />}
           {row?.rank === 1 && <AssetImg id="crown" alt="" class="ph-finale-crown" />}
           <AssetImg id={me.avatar} alt="" class="ph-result-avatar" />
           <h1 class="ph-title big">{row?.rank === 1 ? 'You win!' : row ? `${ordinal(row.rank)} place` : 'Game over'}</h1>
@@ -78,7 +80,9 @@ export function PhoneGame({ ctl, v }: { ctl: PhoneController; v: PhoneView }) {
   return (
     <>
       {bar}
-      {body ?? <p class="ph-note">Look at the TV!</p>}
+      <div class="ph-step" key={g.stepKey}>
+        {body ?? <p class="ph-note">Look at the TV!</p>}
+      </div>
     </>
   );
 }
