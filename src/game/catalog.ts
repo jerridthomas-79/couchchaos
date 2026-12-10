@@ -40,8 +40,12 @@ export const CATALOG: Record<MiniGameId, MiniGameInfo> = {
     title: 'Doodle Dash',
     titleAsset: 'title_doodledash',
     tagline: 'Draw fast. Guess faster.',
-    rules: ['Coming in Phase 5'],
-    ready: false,
+    rules: [
+      'Everyone gets a secret prompt and 60 seconds to draw it on their phone.',
+      'For each drawing, the others make up fake titles, then everyone hunts for the real one.',
+      '+400 for finding it, +200 to the artist per correct guess, +150 for each vote your fake gets!',
+    ],
+    ready: true,
   },
 };
 

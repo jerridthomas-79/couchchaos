@@ -4,6 +4,7 @@ import { shuffle, type MiniGameContext, type MiniGameHost } from './miniGame';
 import type { GameState, GameStep, MiniGameId } from './types';
 import { HotTakeHost } from './hottake/host';
 import { FakeOutHost } from './fakeout/host';
+import { DoodleHost } from './doodledash/host';
 
 /** What the engine needs from the host controller. */
 export interface EngineHost {
@@ -16,7 +17,7 @@ export interface EngineHost {
 const FACTORIES: Record<MiniGameId, ((ctx: MiniGameContext) => MiniGameHost) | null> = {
   hottake: (ctx) => new HotTakeHost(ctx),
   fakeout: (ctx) => new FakeOutHost(ctx),
-  doodledash: null,
+  doodledash: (ctx) => new DoodleHost(ctx),
 };
 
 /** `?fast=1` (dev testing): everything runs at ~1/3 speed so a full game takes a minute or two. */

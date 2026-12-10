@@ -1726,3 +1726,217 @@ body[data-route='assets'] {
   box-shadow: 0 1px 0 var(--ink);
   background: var(--sunny);
 }
+
+/* =================== doodle dash =================== */
+.dd {
+  position: absolute;
+  inset: 0;
+}
+.dd-draw-art {
+  position: absolute;
+  top: 160px;
+  left: 50%;
+  width: 640px;
+  height: 360px;
+  transform: translateX(-50%);
+  animation: idle-bob 2.4s ease-in-out infinite;
+}
+.dd-draw-title {
+  position: absolute;
+  top: 540px;
+  left: 100px;
+  right: 100px;
+  margin: 0;
+  text-align: center;
+  font-size: 68px;
+  text-shadow: 0 6px 0 var(--ink);
+}
+.fo-howto.dd-draw-howto {
+  top: 650px;
+  font-size: 36px;
+  opacity: 0.9;
+}
+.dd-art {
+  position: absolute;
+  left: 90px;
+  top: 195px;
+  width: 550px;
+}
+.dd-art.small {
+  left: 60px;
+  width: 460px;
+}
+.dd-art-frame {
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--cream);
+  border: 8px solid var(--ink);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 10px 0 var(--ink), 0 0 0 8px var(--sunny);
+  animation: fo-deal 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.dd-art-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.dd-artist {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 16px;
+  font: 800 34px var(--font-head);
+}
+.dd-artist img {
+  width: 60px;
+  height: 60px;
+}
+.dd-art .dd-artist-points {
+  margin: 10px auto 0;
+  width: fit-content;
+  background: var(--sunny);
+  font-size: 26px;
+}
+.dd-side {
+  position: absolute;
+  left: 740px;
+  right: 50px;
+  top: 165px;
+  bottom: 230px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+.dd-q {
+  margin: 0;
+  font-size: 80px;
+  line-height: 1.1;
+  text-shadow: 0 6px 0 var(--ink);
+}
+.dd-q.small {
+  font-size: 52px;
+  text-align: center;
+}
+.dd-howto {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 800;
+}
+.dd-howto b {
+  color: var(--pink);
+}
+.dd-side .fo-grid {
+  position: static;
+  gap: 14px;
+}
+.dd-cards .fo-card {
+  width: 250px;
+  height: 166px;
+  padding: 24px 28px;
+  font-size: 27px;
+}
+.dd-cards .fo-rcell {
+  width: 250px;
+}
+.fo-grid.dd-rgrid {
+  left: 560px;
+  right: 30px;
+  top: 165px;
+  bottom: 30px;
+  gap: 12px 14px;
+}
+.dd-rgrid .fo-voters {
+  min-height: 60px;
+}
+.dd-rgrid .fo-voters img {
+  width: 60px;
+  height: 60px;
+}
+.dd-rgrid .fo-stamp {
+  font-size: 23px;
+}
+
+/* doodle dash: phone */
+.dd-draw {
+  gap: 10px;
+}
+.dd-prompt {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--sunny);
+  color: var(--ink);
+  border: 4px solid var(--ink);
+  border-radius: 18px;
+  padding: 4px 12px 6px;
+  text-align: center;
+}
+.dd-prompt span {
+  font: 800 0.8rem var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.dd-prompt b {
+  font: 800 1.35rem/1.1 var(--font-head);
+}
+.dd-canvas-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dd-canvas {
+  background: #fff4e0;
+  border: 4px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 5px 0 var(--ink);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.dd-tools {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.dd-tool {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 4px solid var(--ink);
+  background: var(--cream);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font: 800 1.7rem/1 var(--font-head);
+  box-shadow: 0 4px 0 var(--ink);
+  touch-action: manipulation;
+  padding: 0;
+}
+.dd-tool:disabled {
+  opacity: 0.4;
+}
+.dd-tool.on {
+  background: var(--sunny);
+  transform: translateY(-4px);
+}
+.dd-tool i {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+.dd-tool i.dd-eraser {
+  width: 30px;
+  height: 20px;
+  border-radius: 6px;
+  border: 3px solid var(--ink);
+  background: linear-gradient(90deg, var(--pink) 0 40%, #fff 40%);
+}

@@ -7,6 +7,7 @@ import { standings } from '../standings';
 import type { GameState } from '../types';
 import { HotTakeHostPlay, HotTakeHostReveal } from '../hottake/HostViews';
 import { FakeOutHostPlay, FakeOutHostReveal } from '../fakeout/HostViews';
+import { DoodleHostPlay, DoodleHostReveal } from '../doodledash/HostViews';
 
 /** TV view for every in-game step. */
 export function HostGame({ room }: { room: RoomState }) {
@@ -32,6 +33,12 @@ export function HostGame({ room }: { room: RoomState }) {
           <FakeOutHostPlay r={r} players={room.players} deadline={deadline} totalMs={g.timer?.totalMs ?? 0} key={g.stepKey} />
         ) : (
           <FakeOutHostReveal r={r} players={room.players} key={g.stepKey} />
+        );
+      if (r?.game === 'doodledash')
+        return g.step === 'play' ? (
+          <DoodleHostPlay r={r} players={room.players} deadline={deadline} totalMs={g.timer?.totalMs ?? 0} key={g.stepKey} />
+        ) : (
+          <DoodleHostReveal r={r} players={room.players} key={g.stepKey} />
         );
       return <div class="host-center"><h1 class="host-big">{info.title}</h1></div>;
     }
