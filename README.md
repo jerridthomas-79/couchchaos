@@ -66,7 +66,7 @@ URL flags on the **TV** page:
 
 Example: `http://localhost:5173/?net=local&dev=1&fast=1#/host`
 
-Other routes: `#/assets` previews every piece of art on light and dark backgrounds.
+Other routes: `#/assets` previews every piece of art on light and dark backgrounds, with a board to play each sound effect.
 
 ## Deploying
 
@@ -113,6 +113,10 @@ Everything visual is a PNG in `public/assets/`, described by **`public/assets/ma
 | `npm run assets:docs` | Regenerate `docs/ASSETS.md` and `docs/CHATGPT_ASSET_HANDOFF.md` |
 
 See `docs/ASSETS.md` for the full asset list.
+
+## Sounds and animations
+
+**`docs/SFX_AND_ANIMATION_HANDOFF.md`** is the brief for changing how the game sounds and moves: a catalog of every sound effect (all synthesized in `src/lib/sfx.ts`, no audio files) and every animation (CSS in `src/styles/global.css`), when each fires, the timings that are locked to the game code, and a response format so ChatGPT can hand back drop-in code. Audition sounds on the **Sound effects** board at the top of `#/assets`.
 
 ## Project layout
 

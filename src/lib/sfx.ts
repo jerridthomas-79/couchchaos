@@ -40,15 +40,15 @@ class Sfx {
   }
 
   /** Call from a user gesture (click/keypress) to allow sound. */
-  unlock() {
+  unlock(): Promise<void> {
     const ctx = this.ensure();
-    if (ctx && ctx.state !== 'running') void ctx.resume();
+    return ctx && ctx.state !== 'running' ? ctx.resume() : Promise.resolve();
   }
 
   /** Listen for the first click/keypress anywhere on the page. */
   installUnlock() {
     this.ensure();
-    const go = () => this.unlock();
+    const go = () => void this.unlock();
     window.addEventListener('pointerdown', go);
     window.addEventListener('keydown', go);
     return () => {
@@ -177,3 +177,4 @@ const SOUNDS: Record<SoundName, (s: Sfx, t: number) => void> = {
 };
 
 export const sfx = new Sfx();
+export const SOUND_NAMES = Object.keys(SOUNDS) as SoundName[];

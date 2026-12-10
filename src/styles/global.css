@@ -2039,3 +2039,19 @@ body[data-route='assets'] {
     display: none;
   }
 }
+.ap-sounds {
+  margin: 0 0 22px;
+}
+.ap-sounds h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+.ap-sounds p {
+  margin: 2px 0 10px;
+  opacity: 0.75;
+}
+.ap-sound-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

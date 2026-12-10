@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { allAssets, assetUrl, loadManifest, type AssetEntry } from '../assets';
+import { SOUND_NAMES, sfx } from '../lib/sfx';
 
 type Measured = Record<string, { w: number; h: number } | 'error'>;
 const CATEGORIES = ['all', 'brand', 'backgrounds', 'avatars', 'minigames', 'ui', 'fx'];
@@ -63,6 +64,18 @@ export function AssetPreview() {
           <a class="btn btn-small btn-ghost" href="#/host">Host</a>
         </div>
       </header>
+
+      <section class="ap-sounds">
+        <h2>Sound effects</h2>
+        <p>Tap to hear each one (see docs/SFX_AND_ANIMATION_HANDOFF.md).</p>
+        <div class="ap-sound-row">
+          {SOUND_NAMES.map((n) => (
+            <button class="btn btn-small" key={n} onClick={() => sfx.unlock().then(() => sfx.play(n))}>
+              ▶ {n}
+            </button>
+          ))}
+        </div>
+      </section>
 
       <div class="ap-grid">
         {shown.map((a) => {
