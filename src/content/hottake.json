@@ -4,402 +4,482 @@
   {
    "id": "ht001",
    "kid": true,
-   "text": "How much does {name} like pineapple on pizza?",
-   "self": "How much do YOU like pineapple on pizza?",
-   "low": "Gross",
-   "high": "Perfection"
+   "text": "I bet {name} thinks a hot dog is a sandwich.",
+   "self": "Is a hot dog a sandwich?",
+   "low": "Not a sandwich",
+   "high": "Obviously a sandwich"
   },
   {
    "id": "ht002",
    "kid": true,
-   "text": "How brave is {name} during a thunderstorm?",
-   "self": "How brave are YOU during a thunderstorm?",
-   "low": "Under the bed",
-   "high": "Dancing in it"
+   "text": "Pineapple belongs on pizza. Agree, {name}?",
+   "self": "Pineapple belongs on pizza. How hard do YOU agree?",
+   "low": "Crime against pizza",
+   "high": "Pineapple forever"
   },
   {
    "id": "ht003",
    "kid": true,
-   "text": "How much does {name} love bath time?",
-   "self": "How much do YOU love bath time?",
-   "low": "Never again",
-   "high": "Bubble heaven"
+   "text": "Cereal is a soup. Agree, {name}?",
+   "self": "Cereal is a soup. Are YOU on board?",
+   "low": "Absolutely not",
+   "high": "It's soup, deal with it"
   },
   {
    "id": "ht004",
    "kid": true,
-   "text": "How good is {name} at keeping a secret?",
-   "self": "How good are YOU at keeping a secret?",
-   "low": "Blabbermouth",
-   "high": "Locked vault"
+   "text": "Milk first, then cereal. Agree, {name}?",
+   "self": "Milk first, then cereal. Do YOU do it?",
+   "low": "Monster behavior",
+   "high": "Milk first, always"
   },
   {
    "id": "ht005",
    "kid": true,
-   "text": "How much does {name} like broccoli?",
-   "self": "How much do YOU like broccoli?",
-   "low": "Tiny tree of doom",
-   "high": "Give me more"
+   "text": "Water is wet. Agree, {name}?",
+   "self": "Do YOU think water is wet?",
+   "low": "Not wet",
+   "high": "Soaking wet"
   },
   {
    "id": "ht006",
    "kid": true,
-   "text": "How messy is {name}'s room right now?",
-   "self": "How messy is YOUR room right now?",
-   "low": "Spotless",
-   "high": "Lost a sock in 2019"
+   "text": "Dogs beat cats. Agree, {name}?",
+   "self": "Dogs are better than cats. Where do YOU stand?",
+   "low": "Team cat",
+   "high": "Team dog"
   },
   {
    "id": "ht007",
    "kid": true,
-   "text": "How much does {name} love roller coasters?",
-   "self": "How much do YOU love roller coasters?",
-   "low": "Nope",
-   "high": "Again again again"
+   "text": "Pizza with a fork is fine. Agree, {name}?",
+   "self": "Eating pizza with a fork is fine. Do YOU agree?",
+   "low": "Hands only!",
+   "high": "Fancy fork life"
   },
   {
    "id": "ht008",
    "kid": true,
-   "text": "How good is {name} at hide and seek?",
-   "self": "How good are YOU at hide and seek?",
-   "low": "Found instantly",
-   "high": "Still hiding"
+   "text": "Socks with sandals are cool. Agree, {name}?",
+   "self": "Socks with sandals are cool. Do YOU agree?",
+   "low": "Fashion crime",
+   "high": "Peak style"
   },
   {
    "id": "ht009",
    "kid": true,
-   "text": "How much would {name} enjoy a day with no screens?",
-   "self": "How much would YOU enjoy a day with no screens?",
-   "low": "Nightmare",
-   "high": "Sounds peaceful"
+   "text": "Ketchup on eggs is great. Agree, {name}?",
+   "self": "Ketchup on scrambled eggs. How okay are YOU with it?",
+   "low": "Gross",
+   "high": "Delicious"
   },
   {
    "id": "ht010",
    "kid": true,
-   "text": "How excited does {name} get about snow days?",
-   "self": "How excited do YOU get about snow days?",
-   "low": "Meh",
-   "high": "Snow angel champion"
+   "text": "Summer is the best season. Agree, {name}?",
+   "self": "Summer is the best season. How hard do YOU agree?",
+   "low": "Winter wins",
+   "high": "Summer forever"
   },
   {
    "id": "ht011",
    "kid": true,
-   "text": "How much does {name} like spicy food?",
-   "self": "How much do YOU like spicy food?",
-   "low": "Ketchup is spicy",
-   "high": "Bring the fire"
+   "text": "Breakfast for dinner wins. Agree, {name}?",
+   "self": "Breakfast for dinner is the best dinner. Do YOU agree?",
+   "low": "Nope",
+   "high": "Pancakes at 6 pm"
   },
   {
    "id": "ht012",
    "kid": true,
-   "text": "How good is {name} at dancing?",
-   "self": "How good are YOU at dancing?",
-   "low": "Two left feet",
-   "high": "Dance floor legend"
+   "text": "Crust is the best part. Agree, {name}?",
+   "self": "The crust is the best part of the pizza. Do YOU agree?",
+   "low": "Leave the crust",
+   "high": "Best part"
   },
   {
    "id": "ht013",
    "kid": true,
-   "text": "How scared is {name} of spiders?",
-   "self": "How scared are YOU of spiders?",
-   "low": "Pet spider, please",
-   "high": "Moving out"
+   "text": "Ranch goes on everything. Agree, {name}?",
+   "self": "Ranch dressing goes on everything. Do YOU agree?",
+   "low": "Keep it away",
+   "high": "Ranch on everything"
   },
   {
    "id": "ht014",
    "kid": true,
-   "text": "How much does {name} love dogs?",
-   "self": "How much do YOU love dogs?",
-   "low": "Not a dog person",
-   "high": "Every dog is my friend"
+   "text": "Video games are a sport. Agree, {name}?",
+   "self": "Video games count as a sport. Do YOU agree?",
+   "low": "Not a sport",
+   "high": "Olympic event"
   },
   {
    "id": "ht015",
    "kid": true,
-   "text": "How much does {name} love cats?",
-   "self": "How much do YOU love cats?",
-   "low": "No thanks",
-   "high": "Cat royalty"
+   "text": "Dessert before dinner. Agree, {name}?",
+   "self": "Dessert should come before dinner. Do YOU agree?",
+   "low": "Dinner first",
+   "high": "Cake first"
   },
   {
    "id": "ht016",
    "kid": true,
-   "text": "How good is {name} at sharing snacks?",
-   "self": "How good are YOU at sharing snacks?",
-   "low": "Mine, all mine",
-   "high": "Snack fairy"
+   "text": "A straw has two holes. Agree, {name}?",
+   "self": "Does a straw have one hole or two?",
+   "low": "One hole",
+   "high": "Two holes"
   },
   {
    "id": "ht017",
    "kid": true,
-   "text": "How much does {name} like waking up early?",
-   "self": "How much do YOU like waking up early?",
-   "low": "Five more hours",
-   "high": "Sunrise buddy"
+   "text": "Toilet paper goes over. Agree, {name}?",
+   "self": "Toilet paper: over or under? Where are YOU?",
+   "low": "Under",
+   "high": "Over, obviously"
   },
   {
    "id": "ht018",
    "kid": true,
-   "text": "How loud is {name}'s sneeze?",
-   "self": "How loud is YOUR sneeze?",
-   "low": "Tiny mouse",
-   "high": "Shakes the house"
+   "text": "Mint chip = toothpaste. Agree, {name}?",
+   "self": "Mint chocolate chip tastes like toothpaste. Do YOU agree?",
+   "low": "It's delicious",
+   "high": "Toothpaste ice cream"
   },
   {
    "id": "ht019",
    "kid": true,
-   "text": "How much does {name} enjoy board games?",
-   "self": "How much do YOU enjoy board games?",
-   "low": "Boring",
-   "high": "Game night forever"
+   "text": "Movies beat the books. Agree, {name}?",
+   "self": "The movie is always better than the book. Do YOU agree?",
+   "low": "Book wins",
+   "high": "Movie wins"
   },
   {
    "id": "ht020",
    "kid": true,
-   "text": "How good is {name} at drawing?",
-   "self": "How good are YOU at drawing?",
-   "low": "Stick people",
-   "high": "Museum ready"
+   "text": "Sleeping in beats breakfast. Agree, {name}?",
+   "self": "Sleeping in beats any breakfast. Do YOU agree?",
+   "low": "Breakfast wins",
+   "high": "Wake me at noon"
   },
   {
    "id": "ht021",
    "kid": true,
-   "text": "How much does {name} like camping outdoors?",
-   "self": "How much do YOU like camping outdoors?",
-   "low": "Where's the wifi",
-   "high": "Born in a tent"
+   "text": "Crunchy peanut butter wins. Agree, {name}?",
+   "self": "Peanut butter: smooth or crunchy? Where are YOU?",
+   "low": "Smooth",
+   "high": "Crunchy"
   },
   {
    "id": "ht022",
    "kid": true,
-   "text": "How competitive is {name} at games?",
-   "self": "How competitive are YOU at games?",
-   "low": "Just here for fun",
-   "high": "Must. Win."
+   "text": "Pickles are the best snack. Agree, {name}?",
+   "self": "Pickles are the best snack ever. Do YOU agree?",
+   "low": "Yuck",
+   "high": "Pickle party"
   },
   {
    "id": "ht023",
    "kid": true,
-   "text": "How much would {name} like to be an astronaut?",
-   "self": "How much would YOU like to be an astronaut?",
-   "low": "Feet on the ground",
-   "high": "Launch me now"
+   "text": "Ban homework. Agree, {name}?",
+   "self": "Homework should be banned. How hard do YOU agree?",
+   "low": "Homework is fine",
+   "high": "Ban it now"
   },
   {
    "id": "ht024",
    "kid": true,
-   "text": "How good is {name} at telling jokes?",
-   "self": "How good are YOU at telling jokes?",
-   "low": "Crickets",
-   "high": "Comedy star"
+   "text": "Green bananas are best. Agree, {name}?",
+   "self": "Bananas are best a little green. Do YOU agree?",
+   "low": "Brown spots please",
+   "high": "Green and crunchy"
   },
   {
    "id": "ht025",
    "kid": true,
-   "text": "How much does {name} love chocolate?",
-   "self": "How much do YOU love chocolate?",
-   "low": "It's fine",
-   "high": "Chocolate river"
+   "text": "Pajamas all weekend. Agree, {name}?",
+   "self": "Pajamas all day on weekends is a lifestyle. Are YOU in?",
+   "low": "Get dressed",
+   "high": "Pajamas all day"
   },
   {
    "id": "ht026",
    "kid": true,
-   "text": "How patient is {name} when waiting in line?",
-   "self": "How patient are YOU when waiting in line?",
-   "low": "Already melting",
-   "high": "Calm as a lake"
+   "text": "Pets belong on the bed. Agree, {name}?",
+   "self": "Pets belong on the bed. Do YOU agree?",
+   "low": "Floor only",
+   "high": "Pet pile"
   },
   {
    "id": "ht027",
    "kid": true,
-   "text": "How much does {name} like singing out loud?",
-   "self": "How much do YOU like singing out loud?",
-   "low": "Only in my head",
-   "high": "Concert every day"
+   "text": "The middle seat is the worst. Agree, {name}?",
+   "self": "The middle seat in the car is the worst. Do YOU agree?",
+   "low": "Love it",
+   "high": "Worst seat ever"
   },
   {
    "id": "ht028",
    "kid": true,
-   "text": "How good is {name} at building with blocks?",
-   "self": "How good are YOU at building with blocks?",
-   "low": "Instant collapse",
-   "high": "Master builder"
+   "text": "Holiday music in October? Agree, {name}?",
+   "self": "Holiday music in October is fine. Do YOU agree?",
+   "low": "Way too early",
+   "high": "Jingle all year"
   },
   {
    "id": "ht029",
    "kid": true,
-   "text": "How much does {name} enjoy reading books?",
-   "self": "How much do YOU enjoy reading books?",
-   "low": "Movie instead",
-   "high": "Library sleepover"
+   "text": "A cupcake is a frosted muffin. Agree, {name}?",
+   "self": "A cupcake is just a muffin wearing frosting. Do YOU agree?",
+   "low": "Totally different",
+   "high": "Same thing"
   },
   {
    "id": "ht030",
    "kid": true,
-   "text": "How tickly is {name}?",
-   "self": "How tickly are YOU?",
-   "low": "Not at all",
-   "high": "Don't even look at me"
+   "text": "Clap when the plane lands. Agree, {name}?",
+   "self": "Clapping when the plane lands. Are YOU for it?",
+   "low": "Cringe",
+   "high": "Applause!"
   },
   {
    "id": "ht031",
    "kid": true,
-   "text": "How much does {name} like trying new foods?",
-   "self": "How much do YOU like trying new foods?",
-   "low": "Same food forever",
-   "high": "Feed me anything"
+   "text": "Nuggets beat steak. Agree, {name}?",
+   "self": "Chicken nuggets beat steak. Do YOU agree?",
+   "low": "Steak please",
+   "high": "Nuggets forever"
   },
   {
    "id": "ht032",
    "kid": true,
-   "text": "How good is {name} at remembering birthdays?",
-   "self": "How good are YOU at remembering birthdays?",
-   "low": "Whose birthday?",
-   "high": "Calendar brain"
+   "text": "Dinosaurs beat today's animals. Agree, {name}?",
+   "self": "Dinosaurs were cooler than any animal alive today. Do YOU agree?",
+   "low": "Today's animals win",
+   "high": "Dinos rule"
   },
   {
    "id": "ht033",
    "kid": true,
-   "text": "How much would {name} enjoy swimming with dolphins?",
-   "self": "How much would YOU enjoy swimming with dolphins?",
-   "low": "No splashing",
-   "high": "Best day ever"
+   "text": "Sunrise beats sunset. Agree, {name}?",
+   "self": "Sunrise is better than sunset. Do YOU agree?",
+   "low": "Sunset wins",
+   "high": "Sunrise wins"
   },
   {
    "id": "ht034",
    "kid": true,
-   "text": "How much does {name} love pancakes?",
-   "self": "How much do YOU love pancakes?",
-   "low": "Toast please",
-   "high": "Pancake tower"
+   "text": "Popcorn beats the movie. Agree, {name}?",
+   "self": "Popcorn is the best part of going to the movies. Do YOU agree?",
+   "low": "The movie is",
+   "high": "It's all about popcorn"
   },
   {
    "id": "ht035",
    "kid": true,
-   "text": "How good is {name} at being quiet in a library?",
-   "self": "How good are YOU at being quiet in a library?",
-   "low": "Loud whisperer",
-   "high": "Silent ninja"
+   "text": "Spoons beat forks. Agree, {name}?",
+   "self": "Spoons are better than forks. Do YOU agree?",
+   "low": "Team fork",
+   "high": "Team spoon"
   },
   {
    "id": "ht036",
    "kid": true,
-   "text": "How much does {name} like rainy days?",
-   "self": "How much do YOU like rainy days?",
-   "low": "Gloomy",
-   "high": "Puddle jumping time"
+   "text": "The last slice is up for grabs. Agree, {name}?",
+   "self": "The last slice of pizza is up for grabs. Do YOU think so?",
+   "low": "Ask first!",
+   "high": "Finders keepers"
   },
   {
    "id": "ht037",
    "kid": true,
-   "text": "How much would {name} enjoy living in a treehouse?",
-   "self": "How much would YOU enjoy living in a treehouse?",
-   "low": "Too wobbly",
-   "high": "Move in today"
+   "text": "Waffles beat pancakes. Agree, {name}?",
+   "self": "Waffles beat pancakes. Do YOU agree?",
+   "low": "Pancakes rule",
+   "high": "Waffle squad"
   },
   {
    "id": "ht038",
    "kid": true,
-   "text": "How good is {name} at video games?",
-   "self": "How good are YOU at video games?",
-   "low": "Pressing all the buttons",
-   "high": "High score holder"
+   "text": "House rules beat real rules. Agree, {name}?",
+   "self": "Changing a board game's rules mid-game is fine. Do YOU agree?",
+   "low": "Rules are rules",
+   "high": "House rules!"
   },
   {
    "id": "ht039",
    "kid": true,
-   "text": "How much does {name} like getting their picture taken?",
-   "self": "How much do YOU like getting your picture taken?",
-   "low": "Hide my face",
-   "high": "Strike a pose"
+   "text": "Aliens have visited Earth. Agree, {name}?",
+   "self": "Aliens have visited Earth. How sure are YOU?",
+   "low": "No way",
+   "high": "Hi, aliens!"
   },
   {
    "id": "ht040",
    "kid": true,
-   "text": "How much would {name} enjoy a pet snake?",
-   "self": "How much would YOU enjoy a pet snake?",
-   "low": "Absolutely not",
-   "high": "Ssssuper fun"
+   "text": "Ghosts are real. Agree, {name}?",
+   "self": "Ghosts are real. How sure are YOU?",
+   "low": "Not real",
+   "high": "100% real"
   },
   {
    "id": "ht041",
    "kid": false,
-   "text": "How much does {name} need coffee in the morning?",
-   "self": "How much do YOU need coffee in the morning?",
-   "low": "Never touch it",
-   "high": "Don't talk to me yet"
+   "text": "I bet {name} says GIF with a hard G.",
+   "self": "How do YOU say GIF?",
+   "low": "It's \"jif\"",
+   "high": "Hard G, always"
   },
   {
    "id": "ht042",
    "kid": false,
-   "text": "How much does {name} love cleaning the kitchen?",
-   "self": "How much do YOU love cleaning the kitchen?",
-   "low": "Run away",
-   "high": "Sparkle mode"
+   "text": "Never hit \"reply all.\" Agree, {name}?",
+   "self": "Hitting \"reply all\" on a work email is never okay. Do YOU agree?",
+   "low": "Reply all freely",
+   "high": "Never reply all"
   },
   {
    "id": "ht043",
    "kid": false,
-   "text": "How good is {name} at parallel parking?",
-   "self": "How good are YOU at parallel parking?",
-   "low": "Circle the block",
-   "high": "Perfect every time"
+   "text": "No coffee after 3 pm. Agree, {name}?",
+   "self": "Coffee after 3 pm is a bad idea. Do YOU agree?",
+   "low": "Espresso at 9 pm",
+   "high": "Decaf after noon"
   },
   {
    "id": "ht044",
    "kid": false,
-   "text": "How much does {name} enjoy grocery shopping?",
-   "self": "How much do YOU enjoy grocery shopping?",
-   "low": "Total chore",
-   "high": "Fun field trip"
+   "text": "The house should be freezing. Agree, {name}?",
+   "self": "Thermostat wars: how cold do YOU like the house?",
+   "low": "Tropical",
+   "high": "Freezing"
   },
   {
    "id": "ht045",
    "kid": false,
-   "text": "How good is {name} at following a recipe?",
-   "self": "How good are YOU at following a recipe?",
-   "low": "Smoke alarm chef",
-   "high": "Five-star kitchen"
+   "text": "Ban voicemail. Agree, {name}?",
+   "self": "Voicemails should be banned. How hard do YOU agree?",
+   "low": "I love a voicemail",
+   "high": "Just text me"
   },
   {
    "id": "ht046",
    "kid": false,
-   "text": "How much does {name} like Monday mornings?",
-   "self": "How much do YOU like Monday mornings?",
-   "low": "Worst day",
-   "high": "Fresh start"
+   "text": "The '80s had the best music. Agree, {name}?",
+   "self": "The '80s had the best music. Do YOU agree?",
+   "low": "Not even close",
+   "high": "Totally tubular"
   },
   {
    "id": "ht047",
    "kid": false,
-   "text": "How good is {name} at assembling furniture?",
-   "self": "How good are YOU at assembling furniture?",
-   "low": "Extra screws left",
-   "high": "Instructions not needed"
+   "text": "Reclining on planes is fine. Agree, {name}?",
+   "self": "Reclining your seat on a plane is fine. Do YOU agree?",
+   "low": "Never recline",
+   "high": "Full recline"
   },
   {
    "id": "ht048",
    "kid": false,
-   "text": "How much does {name} enjoy mowing the lawn?",
-   "self": "How much do YOU enjoy mowing the lawn?",
-   "low": "Let it grow",
-   "high": "Lawn artist"
+   "text": "Road trips beat flying. Agree, {name}?",
+   "self": "Road trips beat flying. Do YOU agree?",
+   "low": "Fly me there",
+   "high": "Road trip!"
   },
   {
    "id": "ht049",
    "kid": false,
-   "text": "How likely is {name} to fall asleep during a movie?",
-   "self": "How likely are YOU to fall asleep during a movie?",
-   "low": "Wide awake",
-   "high": "Asleep before the title"
+   "text": "There's ONE way to load a dishwasher. {name}?",
+   "self": "There's exactly one right way to load a dishwasher. Do YOU agree?",
+   "low": "Just throw it in",
+   "high": "There is ONE way"
   },
   {
    "id": "ht050",
    "kid": false,
-   "text": "How much does {name} love a tidy junk drawer?",
-   "self": "How much do YOU love a tidy junk drawer?",
-   "low": "Chaos is fine",
-   "high": "Labeled and sorted"
+   "text": "5% battery is no big deal. Agree, {name}?",
+   "self": "Phone at 5% battery. How calm are YOU?",
+   "low": "Total panic",
+   "high": "No big deal"
+  },
+  {
+   "id": "ht051",
+   "kid": false,
+   "text": "Arriving on time to a party is weird. {name}?",
+   "self": "Showing up to a party right on time is weird. Do YOU agree?",
+   "low": "On time is polite",
+   "high": "Fashionably late"
+  },
+  {
+   "id": "ht052",
+   "kid": false,
+   "text": "Fruitcake is actually good. Agree, {name}?",
+   "self": "Fruitcake is actually good. Do YOU agree?",
+   "low": "Doorstop",
+   "high": "Holiday treasure"
+  },
+  {
+   "id": "ht053",
+   "kid": false,
+   "text": "A nap beats a night out. Agree, {name}?",
+   "self": "A nap beats a night out. Do YOU agree?",
+   "low": "Let's go out",
+   "high": "Nap champion"
+  },
+  {
+   "id": "ht054",
+   "kid": false,
+   "text": "Leftovers taste better. Agree, {name}?",
+   "self": "Leftovers taste better the next day. Do YOU agree?",
+   "low": "Fresh only",
+   "high": "Day-two magic"
+  },
+  {
+   "id": "ht055",
+   "kid": false,
+   "text": "Ban public speakerphone. Agree, {name}?",
+   "self": "Speakerphone calls in public should be illegal. Do YOU agree?",
+   "low": "Speaker's fine",
+   "high": "Lock them up"
+  },
+  {
+   "id": "ht056",
+   "kid": false,
+   "text": "Cilantro tastes like soap. Agree, {name}?",
+   "self": "Cilantro tastes like soap. Do YOU agree?",
+   "low": "It's delicious",
+   "high": "Pure soap"
+  },
+  {
+   "id": "ht057",
+   "kid": false,
+   "text": "Pickleball is a real sport. Agree, {name}?",
+   "self": "Pickleball is a real sport. Do YOU agree?",
+   "low": "Backyard game",
+   "high": "Real sport"
+  },
+  {
+   "id": "ht058",
+   "kid": false,
+   "text": "Family group texts are chaos. Agree, {name}?",
+   "self": "Family group texts are a nightmare. Do YOU agree?",
+   "low": "Love the group chat",
+   "high": "Mute everything"
+  },
+  {
+   "id": "ht059",
+   "kid": false,
+   "text": "Self-checkout beats a cashier. Agree, {name}?",
+   "self": "Self-checkout beats a cashier. Do YOU agree?",
+   "low": "Cashier please",
+   "high": "Self-checkout pro"
+  },
+  {
+   "id": "ht060",
+   "kid": false,
+   "text": "Regifting is totally fine. Agree, {name}?",
+   "self": "Regifting a present is totally fine. Do YOU agree?",
+   "low": "Never regift",
+   "high": "Regift away"
   }
  ]
 }

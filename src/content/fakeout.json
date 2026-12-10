@@ -984,6 +984,515 @@
         "art school",
         "fourth grade"
       ]
+    },
+    {
+      "id": "fo070",
+      "kid": true,
+      "text": "In the original Wizard of Oz book, Dorothy's magic shoes were ____, not ruby.",
+      "answer": "silver",
+      "alts": [
+        "silver shoes"
+      ],
+      "lies": [
+        "gold",
+        "glass",
+        "blue"
+      ]
+    },
+    {
+      "id": "fo071",
+      "kid": true,
+      "text": "The T. rex roar in Jurassic Park was partly made from the sound of a baby ____.",
+      "answer": "elephant",
+      "alts": [
+        "baby elephant",
+        "elephants"
+      ],
+      "lies": [
+        "lion",
+        "walrus",
+        "camel"
+      ]
+    },
+    {
+      "id": "fo072",
+      "kid": true,
+      "text": "Simpsons characters have ____ fingers on each hand, counting the thumb.",
+      "answer": "four",
+      "alts": [
+        "4"
+      ],
+      "lies": [
+        "three",
+        "five",
+        "six"
+      ]
+    },
+    {
+      "id": "fo073",
+      "kid": true,
+      "text": "The first full-length movie made entirely with computer animation was ____.",
+      "answer": "Toy Story",
+      "alts": [
+        "toy story 1"
+      ],
+      "lies": [
+        "Shrek",
+        "A Bug's Life",
+        "Antz"
+      ]
+    },
+    {
+      "id": "fo074",
+      "kid": true,
+      "text": "Mickey Mouse's first spoken words on screen were \"____!\"",
+      "answer": "hot dogs",
+      "alts": [
+        "hot dog"
+      ],
+      "lies": [
+        "hello folks",
+        "oh boy",
+        "howdy"
+      ]
+    },
+    {
+      "id": "fo075",
+      "kid": true,
+      "text": "Bluey, the cartoon puppy, is a Blue ____.",
+      "answer": "Heeler",
+      "alts": [
+        "heeler dog",
+        "cattle dog",
+        "australian cattle dog"
+      ],
+      "lies": [
+        "Collie",
+        "Terrier",
+        "Spaniel"
+      ]
+    },
+    {
+      "id": "fo076",
+      "kid": false,
+      "text": "Pixar hides \"A113\" in its movies. It's the number of a ____ at an art school.",
+      "answer": "classroom",
+      "alts": [
+        "class room",
+        "class",
+        "room"
+      ],
+      "lies": [
+        "dorm room",
+        "bus",
+        "locker"
+      ]
+    },
+    {
+      "id": "fo077",
+      "kid": false,
+      "text": "The Lion King's story was partly inspired by Shakespeare's ____.",
+      "answer": "Hamlet",
+      "alts": [],
+      "lies": [
+        "Macbeth",
+        "Othello",
+        "King Lear"
+      ]
+    },
+    {
+      "id": "fo078",
+      "kid": false,
+      "text": "On Seinfeld, the made-up holiday Festivus uses a plain aluminum ____ instead of a tree.",
+      "answer": "pole",
+      "alts": [
+        "poll"
+      ],
+      "lies": [
+        "ladder",
+        "star",
+        "wreath"
+      ]
+    },
+    {
+      "id": "fo079",
+      "kid": false,
+      "text": "A stock scream sound effect heard in hundreds of movies since 1951 is nicknamed the ____ scream.",
+      "answer": "Wilhelm",
+      "alts": [],
+      "lies": [
+        "Hitchcock",
+        "Tarzan",
+        "Johnson"
+      ]
+    },
+    {
+      "id": "fo080",
+      "kid": true,
+      "text": "The name LEGO comes from Danish words meaning \"____.\"",
+      "answer": "play well",
+      "alts": [
+        "play good",
+        "plays well"
+      ],
+      "lies": [
+        "build big",
+        "little bricks",
+        "stack up"
+      ]
+    },
+    {
+      "id": "fo081",
+      "kid": true,
+      "text": "The Monopoly mascot's original name is Rich Uncle ____.",
+      "answer": "Pennybags",
+      "alts": [
+        "penny bags"
+      ],
+      "lies": [
+        "Cashworth",
+        "Goldsby",
+        "Bucksley"
+      ]
+    },
+    {
+      "id": "fo082",
+      "kid": true,
+      "text": "Barbie's full name is Barbara Millicent ____.",
+      "answer": "Roberts",
+      "alts": [],
+      "lies": [
+        "Barker",
+        "Rosewood",
+        "Miller"
+      ]
+    },
+    {
+      "id": "fo083",
+      "kid": false,
+      "text": "The famous Hollywood sign originally said \"____.\"",
+      "answer": "Hollywoodland",
+      "alts": [
+        "hollywood land"
+      ],
+      "lies": [
+        "Hollywood Hills",
+        "Hollyfield",
+        "Holly Grove"
+      ]
+    },
+    {
+      "id": "fo084",
+      "kid": false,
+      "text": "The first music video ever played on MTV was \"Video Killed the ____ Star.\"",
+      "answer": "Radio",
+      "alts": [],
+      "lies": [
+        "Movie",
+        "Disco",
+        "TV"
+      ]
+    },
+    {
+      "id": "fo085",
+      "kid": true,
+      "text": "Before he was called Mario, Nintendo's famous plumber was named ____.",
+      "answer": "Jumpman",
+      "alts": [
+        "jump man"
+      ],
+      "lies": [
+        "Hopper",
+        "Plumbo",
+        "Barrelman"
+      ]
+    },
+    {
+      "id": "fo086",
+      "kid": true,
+      "text": "Pac-Man's shape was inspired by a pizza with a ____ missing.",
+      "answer": "slice",
+      "alts": [
+        "piece",
+        "slice of pizza"
+      ],
+      "lies": [
+        "pepperoni",
+        "crust",
+        "topping"
+      ]
+    },
+    {
+      "id": "fo087",
+      "kid": true,
+      "text": "The video game Tetris was invented in 1984 in ____.",
+      "answer": "the Soviet Union",
+      "alts": [
+        "soviet union",
+        "russia",
+        "ussr",
+        "moscow"
+      ],
+      "lies": [
+        "Japan",
+        "Finland",
+        "Sweden"
+      ]
+    },
+    {
+      "id": "fo088",
+      "kid": false,
+      "text": "The Beatles' very first single was \"Love Me ____.\"",
+      "answer": "Do",
+      "alts": [],
+      "lies": [
+        "Tender",
+        "Now",
+        "Again"
+      ]
+    },
+    {
+      "id": "fo089",
+      "kid": true,
+      "text": "The very first basketball game was played with a ____ and two peach baskets.",
+      "answer": "soccer ball",
+      "alts": [
+        "soccerball",
+        "football",
+        "soccer"
+      ],
+      "lies": [
+        "beach ball",
+        "rubber ball",
+        "melon"
+      ]
+    },
+    {
+      "id": "fo090",
+      "kid": true,
+      "text": "The first sport ever played on the Moon was ____.",
+      "answer": "golf",
+      "alts": [],
+      "lies": [
+        "frisbee",
+        "baseball",
+        "soccer"
+      ]
+    },
+    {
+      "id": "fo091",
+      "kid": false,
+      "text": "An official Major League baseball has ____ double stitches.",
+      "answer": "108",
+      "alts": [
+        "one hundred eight",
+        "one hundred and eight"
+      ],
+      "lies": [
+        "88",
+        "100",
+        "216"
+      ]
+    },
+    {
+      "id": "fo092",
+      "kid": false,
+      "text": "Volleyball's original name was ____.",
+      "answer": "Mintonette",
+      "alts": [],
+      "lies": [
+        "Bounceball",
+        "Netpop",
+        "Skyball"
+      ]
+    },
+    {
+      "id": "fo093",
+      "kid": true,
+      "text": "Olympic gold medals are made mostly of ____.",
+      "answer": "silver",
+      "alts": [],
+      "lies": [
+        "copper",
+        "bronze",
+        "brass"
+      ]
+    },
+    {
+      "id": "fo094",
+      "kid": true,
+      "text": "Hockey pucks are ____ before games so they don't bounce as much.",
+      "answer": "frozen",
+      "alts": [
+        "froze",
+        "chilled",
+        "iced",
+        "frozen solid",
+        "refrigerated"
+      ],
+      "lies": [
+        "waxed",
+        "polished",
+        "soaked"
+      ]
+    },
+    {
+      "id": "fo095",
+      "kid": false,
+      "text": "When Michael Jordan first came back to basketball in 1995, he wore number ____.",
+      "answer": "45",
+      "alts": [
+        "forty-five",
+        "forty five"
+      ],
+      "lies": [
+        "32",
+        "33",
+        "99"
+      ]
+    },
+    {
+      "id": "fo096",
+      "kid": true,
+      "text": "Every player on the Stanley Cup-winning team gets to spend a ____ with the trophy.",
+      "answer": "day",
+      "alts": [
+        "whole day",
+        "full day"
+      ],
+      "lies": [
+        "week",
+        "night",
+        "weekend"
+      ]
+    },
+    {
+      "id": "fo097",
+      "kid": false,
+      "text": "Tug-of-war was an Olympic sport until ____.",
+      "answer": "1920",
+      "alts": [
+        "nineteen twenty"
+      ],
+      "lies": [
+        "1936",
+        "1960",
+        "1988"
+      ]
+    },
+    {
+      "id": "fo098",
+      "kid": false,
+      "text": "Hot water can sometimes freeze faster than cold water. This is called the ____ effect.",
+      "answer": "Mpemba",
+      "alts": [],
+      "lies": [
+        "Kessler",
+        "Doppler",
+        "Frostbite"
+      ]
+    },
+    {
+      "id": "fo099",
+      "kid": true,
+      "text": "Sound travels about ____ times faster in water than in air.",
+      "answer": "four",
+      "alts": [
+        "4"
+      ],
+      "lies": [
+        "two",
+        "ten",
+        "a hundred"
+      ]
+    },
+    {
+      "id": "fo100",
+      "kid": true,
+      "text": "Saturn is so light for its size that it's less dense than ____.",
+      "answer": "water",
+      "alts": [],
+      "lies": [
+        "air",
+        "steam",
+        "helium"
+      ]
+    },
+    {
+      "id": "fo101",
+      "kid": true,
+      "text": "Bananas are slightly radioactive because they contain ____.",
+      "answer": "potassium",
+      "alts": [],
+      "lies": [
+        "calcium",
+        "iron",
+        "sugar"
+      ]
+    },
+    {
+      "id": "fo102",
+      "kid": true,
+      "text": "Sunlight takes about ____ minutes to reach Earth.",
+      "answer": "eight",
+      "alts": [
+        "8"
+      ],
+      "lies": [
+        "two",
+        "thirty",
+        "sixty"
+      ]
+    },
+    {
+      "id": "fo103",
+      "kid": true,
+      "text": "Diamonds and pencil \"lead\" are both made of ____.",
+      "answer": "carbon",
+      "alts": [
+        "pure carbon"
+      ],
+      "lies": [
+        "silicon",
+        "quartz",
+        "crystal"
+      ]
+    },
+    {
+      "id": "fo104",
+      "kid": false,
+      "text": "Babies have about 300 bones, but adults have ____.",
+      "answer": "206",
+      "alts": [
+        "two hundred six",
+        "two hundred and six"
+      ],
+      "lies": [
+        "150",
+        "250",
+        "412"
+      ]
+    },
+    {
+      "id": "fo105",
+      "kid": true,
+      "text": "Koala fingerprints are so much like ours that they could fool ____.",
+      "answer": "detectives",
+      "alts": [
+        "detective",
+        "police",
+        "crime scene investigators",
+        "investigators",
+        "csi",
+        "forensics",
+        "the police",
+        "cops"
+      ],
+      "lies": [
+        "dogs",
+        "babies",
+        "bankers"
+      ]
     }
   ]
 }

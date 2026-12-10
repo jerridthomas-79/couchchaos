@@ -82,9 +82,9 @@ The project URL and **publishable** key are in `.env` (committed on purpose: the
 
 All content is JSON in `src/content/`. Every entry has an `id` (unique) and `kid` (`true` = shown in Kid Mode). Rebuild or push and it's live.
 
-- **`hottake.json`:** `text` uses `{name}` for the spotlight player, `self` is the version shown to the spotlight player, and `low`/`high` label 0 and 10.
+- **`hottake.json`:** a debatable "hot take". `text` uses `{name}` for the spotlight player (keep it short enough to fit on one line on the TV, about 44 characters plus the name), `self` is the version shown to the spotlight player, and `low`/`high` label 0 and 10.
   ```json
-  { "id": "ht051", "kid": true, "text": "How much does {name} love camping?", "self": "How much do YOU love camping?", "low": "Never again", "high": "Live in a tent" }
+  { "id": "ht061", "kid": true, "text": "Camping is the best vacation. Agree, {name}?", "self": "Camping is the best vacation. Do YOU agree?", "low": "Never again", "high": "Live in a tent" }
   ```
 - **`fakeout.json`:** `text` has exactly one `____` blank. `answer` is the truth, `alts` are other spellings that count as the truth (fakes matching them are bounced), and `lies` are the game's own fakes, also used by bots.
   ```json
