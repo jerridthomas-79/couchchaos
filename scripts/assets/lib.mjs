@@ -41,6 +41,7 @@ export const assetPath = (a) => path.join(ASSETS_DIR, a.file);
 /** Size budget in KB: logo, share image and backgrounds get 800KB, everything else 300KB. */
 export function budgetKB(a) {
   if (a.category === 'backgrounds' || a.id === 'logo' || a.id === 'share') return 800;
+  if (a.category === 'avatars') return 700; // approved painterly art doesn't survive palette compression
   return 300;
 }
 

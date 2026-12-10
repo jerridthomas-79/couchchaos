@@ -23,7 +23,7 @@ This is an ORIGINAL game. Do not imitate the characters, logos, art or layouts o
 - NO text, letters or numbers in any image except brand/logo.png and brand/share.png.
 - No resemblance to existing commercial game characters or brands.
 
-Character-only extra colors (so each of the 8 avatars has a distinct dominant color): Pickle #6CBF3A (Pickle Pete) and Lilac #A98BEB (Spork). Use these only for those characters (and for confetti_06's Lilac).
+Avatars are APPROVED AND LOCKED (painterly, fuzzy felt-and-yarn portraits on rounded color placards). Do not redesign or restyle them; the sticker style above applies to all other assets. Lilac #A98BEB is used only for confetti_06.
 
 ## Rendering rules
 
@@ -60,18 +60,20 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 
 | # | ID | Name | Dominant color | Description |
 |---|---|---|---|---|
-| 01 | `avatar_01` | Toasty | Cream #FFF4E0 | a slice of toast with tiny arms and a big grin; Cream bread face with a golden Tangerine (#FF8A3D) crust edge |
-| 02 | `avatar_02` | Moss | Mint #3DDC97 | a round, fuzzy green moss blob with sleepy half-closed eyes and a tiny content smile |
-| 03 | `avatar_03` | Bolt | Sky #3FA9F5 | a nervous little Sky-blue thundercloud with a Sunny (#FFD23F) zigzag lightning tuft on top, worried eyebrows, tiny stubby feet |
-| 04 | `avatar_04` | Pickle Pete | Pickle #6CBF3A | a bumpy pickle standing upright wearing oversized Hot Pink (#FF4F9A) and Cream sneakers, confident grin |
-| 05 | `avatar_05` | Waffles | Sunny #FFD23F | a cat whose whole body has a waffle grid texture, golden Sunny color, curled tail, happy squint |
-| 06 | `avatar_06` | Dot | Tangerine #FF8A3D | an orange (Tangerine) ladybug with Ink spots, standing upright, wearing a tiny Sky-blue backpack, excited wave |
-| 07 | `avatar_07` | Gumbo | Hot Pink #FF4F9A | a gumball machine with a Hot Pink base and coin slot, clear glass globe full of multicolored gumballs, little legs, cheeky smile |
-| 08 | `avatar_08` | Spork | Lilac #A98BEB | a cheerful Lilac (light Grape) plastic spork standing upright, curly Ink mustache, big friendly eyes, waving |
+| 01 | `avatar_01` | Toasty | Butter #F2BC6A | a curly-haired kid with a backwards cream cap and a cozy cream hoodie with a little toast patch, laughing and throwing a peace sign; warm Butter placard |
+| 02 | `avatar_02` | Crazy Uncle | Tangerine #F7962D | a wild-haired grey-bearded uncle in an orange headband, orange sunglasses and a flower-print shirt, beaded bracelets, double finger-guns; Tangerine placard |
+| 03 | `avatar_03` | Boffy Hoodie Kid | Sky #3FA9F5 | a dark-haired kid in a fuzzy blue sloth-ear hoodie with a sloth patch, fists up in excitement; Sky-blue placard |
+| 04 | `avatar_04` | Rockstar | Hot Pink #EA416A | a spiky blond kid in pink sunglasses and a pink hoodie with a yellow lightning bolt, pointing finger-guns; Hot Pink placard |
+| 05 | `avatar_05` | Dreamer | Purple #B579DD | a purple-haired girl in a pink cat-ear beanie with a star clip and a starry jacket, rock-on hand and a guitar; Purple placard |
+| 06 | `avatar_06` | Kind Mom | Teal #33ABA2 | a curly blonde mom with sunglasses on her head, denim vest with a sunflower pin, beaded bracelets, chin in hand and beaming; Teal placard |
+| 07 | `avatar_07` | Goofy Dad | Denim #4F7FD6 | a bearded dad in an orange cap, grey hoodie and plaid flannel, big grin and a thumbs-up; deep Denim-blue placard |
+| 08 | `avatar_08` | Boffy | Sunny #FFC94A | a fuzzy blue sloth in a little orange hoodie with a sloth patch, arms up cheering; golden Sunny placard |
 
 ## Status
 
-**Still needed (28):** `logo`, `favicon`, `share`, `bg_host_lobby`, `bg_host_game`, `bg_phone`, `avatar_01`, `avatar_02`, `avatar_03`, `avatar_04`, `avatar_05`, `avatar_06`, `avatar_07`, `avatar_08`, `title_hottake`, `title_fakeout`, `title_doodledash`, `podium`, `meter`, `card_frame`, `crown`, `confetti_01`, `confetti_02`, `confetti_03`, `confetti_04`, `confetti_05`, `confetti_06`, `sparkle`
+**Still needed (20):** `logo`, `favicon`, `share`, `bg_host_lobby`, `bg_host_game`, `bg_phone`, `title_hottake`, `title_fakeout`, `title_doodledash`, `podium`, `meter`, `card_frame`, `crown`, `confetti_01`, `confetti_02`, `confetti_03`, `confetti_04`, `confetti_05`, `confetti_06`, `sparkle`
+
+**Already final (keep consistent with these):** `avatar_01` (v2), `avatar_02` (v2), `avatar_03` (v2), `avatar_04` (v2), `avatar_05` (v2), `avatar_06` (v2), `avatar_07` (v2), `avatar_08` (v2)
 
 ## Asset specs
 
@@ -147,9 +149,9 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Size:** 512×512 px (aspect 1:1)
 - **Background:** TRANSPARENT (true alpha, no white box)
 - **Used in:** Lobby, join picker, phone header, scores, podium
-- **What it is:** Player character 01: Toasty. Dominant color Cream (#FFF4E0).
-- **Status:** placeholder (v1)
-- **Prompt:** Original kid-friendly character "Toasty": a slice of toast with tiny arms and a big grin; Cream bread face with a golden Tangerine (#FF8A3D) crust edge. Dominant color: Cream #FFF4E0. Front-facing, full body, standing, centered, big expressive eyes, simple shapes that read at 96px. Same scale and framing as the other 7 avatars: the character fills about 84% of the canvas height (~8% padding all around). Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Nothing scary. NO text. Transparent background, no ground shadow.
+- **What it is:** Player character 01: Toasty. Placard color Butter (#F2BC6A).
+- **Status:** final (v2)
+- **Prompt:** Original kid-friendly character "Toasty": a curly-haired kid with a backwards cream cap and a cozy cream hoodie with a little toast patch, laughing and throwing a peace sign; warm Butter placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
 
 #### `avatar_02`: avatar_02.png
 
@@ -157,9 +159,9 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Size:** 512×512 px (aspect 1:1)
 - **Background:** TRANSPARENT (true alpha, no white box)
 - **Used in:** Lobby, join picker, phone header, scores, podium
-- **What it is:** Player character 02: Moss. Dominant color Mint (#3DDC97).
-- **Status:** placeholder (v1)
-- **Prompt:** Original kid-friendly character "Moss": a round, fuzzy green moss blob with sleepy half-closed eyes and a tiny content smile. Dominant color: Mint #3DDC97. Front-facing, full body, standing, centered, big expressive eyes, simple shapes that read at 96px. Same scale and framing as the other 7 avatars: the character fills about 84% of the canvas height (~8% padding all around). Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Nothing scary. NO text. Transparent background, no ground shadow.
+- **What it is:** Player character 02: Crazy Uncle. Placard color Tangerine (#F7962D).
+- **Status:** final (v2)
+- **Prompt:** Original kid-friendly character "Crazy Uncle": a wild-haired grey-bearded uncle in an orange headband, orange sunglasses and a flower-print shirt, beaded bracelets, double finger-guns; Tangerine placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
 
 #### `avatar_03`: avatar_03.png
 
@@ -167,9 +169,9 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Size:** 512×512 px (aspect 1:1)
 - **Background:** TRANSPARENT (true alpha, no white box)
 - **Used in:** Lobby, join picker, phone header, scores, podium
-- **What it is:** Player character 03: Bolt. Dominant color Sky (#3FA9F5).
-- **Status:** placeholder (v1)
-- **Prompt:** Original kid-friendly character "Bolt": a nervous little Sky-blue thundercloud with a Sunny (#FFD23F) zigzag lightning tuft on top, worried eyebrows, tiny stubby feet. Dominant color: Sky #3FA9F5. Front-facing, full body, standing, centered, big expressive eyes, simple shapes that read at 96px. Same scale and framing as the other 7 avatars: the character fills about 84% of the canvas height (~8% padding all around). Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Nothing scary. NO text. Transparent background, no ground shadow.
+- **What it is:** Player character 03: Boffy Hoodie Kid. Placard color Sky (#3FA9F5).
+- **Status:** final (v2)
+- **Prompt:** Original kid-friendly character "Boffy Hoodie Kid": a dark-haired kid in a fuzzy blue sloth-ear hoodie with a sloth patch, fists up in excitement; Sky-blue placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
 
 #### `avatar_04`: avatar_04.png
 
@@ -177,9 +179,9 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Size:** 512×512 px (aspect 1:1)
 - **Background:** TRANSPARENT (true alpha, no white box)
 - **Used in:** Lobby, join picker, phone header, scores, podium
-- **What it is:** Player character 04: Pickle Pete. Dominant color Pickle (#6CBF3A).
-- **Status:** placeholder (v1)
-- **Prompt:** Original kid-friendly character "Pickle Pete": a bumpy pickle standing upright wearing oversized Hot Pink (#FF4F9A) and Cream sneakers, confident grin. Dominant color: Pickle #6CBF3A. Front-facing, full body, standing, centered, big expressive eyes, simple shapes that read at 96px. Same scale and framing as the other 7 avatars: the character fills about 84% of the canvas height (~8% padding all around). Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Nothing scary. NO text. Transparent background, no ground shadow.
+- **What it is:** Player character 04: Rockstar. Placard color Hot Pink (#EA416A).
+- **Status:** final (v2)
+- **Prompt:** Original kid-friendly character "Rockstar": a spiky blond kid in pink sunglasses and a pink hoodie with a yellow lightning bolt, pointing finger-guns; Hot Pink placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
 
 #### `avatar_05`: avatar_05.png
 
@@ -187,9 +189,9 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Size:** 512×512 px (aspect 1:1)
 - **Background:** TRANSPARENT (true alpha, no white box)
 - **Used in:** Lobby, join picker, phone header, scores, podium
-- **What it is:** Player character 05: Waffles. Dominant color Sunny (#FFD23F).
-- **Status:** placeholder (v1)
-- **Prompt:** Original kid-friendly character "Waffles": a cat whose whole body has a waffle grid texture, golden Sunny color, curled tail, happy squint. Dominant color: Sunny #FFD23F. Front-facing, full body, standing, centered, big expressive eyes, simple shapes that read at 96px. Same scale and framing as the other 7 avatars: the character fills about 84% of the canvas height (~8% padding all around). Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Nothing scary. NO text. Transparent background, no ground shadow.
+- **What it is:** Player character 05: Dreamer. Placard color Purple (#B579DD).
+- **Status:** final (v2)
+- **Prompt:** Original kid-friendly character "Dreamer": a purple-haired girl in a pink cat-ear beanie with a star clip and a starry jacket, rock-on hand and a guitar; Purple placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
 
 #### `avatar_06`: avatar_06.png
 
@@ -197,9 +199,9 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Size:** 512×512 px (aspect 1:1)
 - **Background:** TRANSPARENT (true alpha, no white box)
 - **Used in:** Lobby, join picker, phone header, scores, podium
-- **What it is:** Player character 06: Dot. Dominant color Tangerine (#FF8A3D).
-- **Status:** placeholder (v1)
-- **Prompt:** Original kid-friendly character "Dot": an orange (Tangerine) ladybug with Ink spots, standing upright, wearing a tiny Sky-blue backpack, excited wave. Dominant color: Tangerine #FF8A3D. Front-facing, full body, standing, centered, big expressive eyes, simple shapes that read at 96px. Same scale and framing as the other 7 avatars: the character fills about 84% of the canvas height (~8% padding all around). Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Nothing scary. NO text. Transparent background, no ground shadow.
+- **What it is:** Player character 06: Kind Mom. Placard color Teal (#33ABA2).
+- **Status:** final (v2)
+- **Prompt:** Original kid-friendly character "Kind Mom": a curly blonde mom with sunglasses on her head, denim vest with a sunflower pin, beaded bracelets, chin in hand and beaming; Teal placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
 
 #### `avatar_07`: avatar_07.png
 
@@ -207,9 +209,9 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Size:** 512×512 px (aspect 1:1)
 - **Background:** TRANSPARENT (true alpha, no white box)
 - **Used in:** Lobby, join picker, phone header, scores, podium
-- **What it is:** Player character 07: Gumbo. Dominant color Hot Pink (#FF4F9A).
-- **Status:** placeholder (v1)
-- **Prompt:** Original kid-friendly character "Gumbo": a gumball machine with a Hot Pink base and coin slot, clear glass globe full of multicolored gumballs, little legs, cheeky smile. Dominant color: Hot Pink #FF4F9A. Front-facing, full body, standing, centered, big expressive eyes, simple shapes that read at 96px. Same scale and framing as the other 7 avatars: the character fills about 84% of the canvas height (~8% padding all around). Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Nothing scary. NO text. Transparent background, no ground shadow.
+- **What it is:** Player character 07: Goofy Dad. Placard color Denim (#4F7FD6).
+- **Status:** final (v2)
+- **Prompt:** Original kid-friendly character "Goofy Dad": a bearded dad in an orange cap, grey hoodie and plaid flannel, big grin and a thumbs-up; deep Denim-blue placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
 
 #### `avatar_08`: avatar_08.png
 
@@ -217,9 +219,9 @@ All front-facing, full body, same scale, centered, with ~8% padding, and each on
 - **Size:** 512×512 px (aspect 1:1)
 - **Background:** TRANSPARENT (true alpha, no white box)
 - **Used in:** Lobby, join picker, phone header, scores, podium
-- **What it is:** Player character 08: Spork. Dominant color Lilac (#A98BEB).
-- **Status:** placeholder (v1)
-- **Prompt:** Original kid-friendly character "Spork": a cheerful Lilac (light Grape) plastic spork standing upright, curly Ink mustache, big friendly eyes, waving. Dominant color: Lilac #A98BEB. Front-facing, full body, standing, centered, big expressive eyes, simple shapes that read at 96px. Same scale and framing as the other 7 avatars: the character fills about 84% of the canvas height (~8% padding all around). Chunky sticker cartoon style, thick #1B1530 outline, flat colors with one soft cel shadow per shape and a small white highlight, 1970s game-show energy. Nothing scary. NO text. Transparent background, no ground shadow.
+- **What it is:** Player character 08: Boffy. Placard color Sunny (#FFC94A).
+- **Status:** final (v2)
+- **Prompt:** Original kid-friendly character "Boffy": a fuzzy blue sloth in a little orange hoodie with a sloth patch, arms up cheering; golden Sunny placard. APPROVED AND LOCKED: match the approved art exactly, no redesign. Painterly, fuzzy felt-and-yarn texture, warm cheerful expression, chest-up portrait on a rounded-square color placard with sunburst rays and a cream rim; transparent outside the placard. Same scale and framing as the other 7 avatars. Reads at 96px. Nothing scary. NO text.
 
 ### minigames/
 

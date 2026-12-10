@@ -31,7 +31,7 @@ Source of truth: \`public/assets/manifest.json\`. Preview them all in the runnin
 | \`npm run assets:mark <id>\` | Sets status "final", bumps the version (cache-bust), regenerates these docs. \`-- --new\` marks all newly dropped-in art |
 | \`npm run assets:docs\` | Regenerates this file and \`CHATGPT_ASSET_HANDOFF.md\` |
 
-Size budget: logo, share image and backgrounds ≤ 800KB; everything else ≤ 300KB.
+Size budget: logo, share image and backgrounds ≤ 800KB; avatars ≤ 700KB; everything else ≤ 300KB.
 
 `;
 for (const [cat, list] of byCat) {
@@ -70,7 +70,7 @@ This is an ORIGINAL game. Do not imitate the characters, logos, art or layouts o
 - NO text, letters or numbers in any image except brand/logo.png and brand/share.png.
 - No resemblance to existing commercial game characters or brands.
 
-Character-only extra colors (so each of the 8 avatars has a distinct dominant color): Pickle #6CBF3A (Pickle Pete) and Lilac #A98BEB (Spork). Use these only for those characters (and for confetti_06's Lilac).
+Avatars are APPROVED AND LOCKED (painterly, fuzzy felt-and-yarn portraits on rounded color placards). Do not redesign or restyle them; the sticker style above applies to all other assets. Lilac #A98BEB is used only for confetti_06.
 
 ## Rendering rules
 
