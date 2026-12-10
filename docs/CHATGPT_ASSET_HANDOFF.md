@@ -79,7 +79,7 @@ Approved and locked: chest-up portraits on rounded-square color placards, same s
 
 **All assets are final.** Only re-renders from here.
 
-**Already final (keep consistent with these):** `logo` (v2), `favicon` (v2), `share` (v2), `bg_host_lobby` (v2), `bg_host_game` (v2), `bg_phone` (v2), `avatar_01` (v2), `avatar_02` (v2), `avatar_03` (v2), `avatar_04` (v2), `avatar_05` (v2), `avatar_06` (v2), `avatar_07` (v2), `avatar_08` (v2), `title_hottake` (v2), `title_fakeout` (v2), `title_doodledash` (v2), `podium` (v2), `meter` (v2), `card_frame` (v2), `crown` (v2), `confetti_01` (v2), `confetti_02` (v2), `confetti_03` (v2), `confetti_04` (v2), `confetti_05` (v2), `confetti_06` (v2), `sparkle` (v2)
+**Already final (keep consistent with these):** `logo` (v2), `favicon` (v2), `share` (v2), `bg_host_lobby` (v2), `bg_host_game` (v3), `bg_phone` (v2), `avatar_01` (v2), `avatar_02` (v2), `avatar_03` (v2), `avatar_04` (v2), `avatar_05` (v2), `avatar_06` (v2), `avatar_07` (v2), `avatar_08` (v2), `title_hottake` (v2), `title_fakeout` (v2), `title_doodledash` (v2), `podium` (v2), `meter` (v2), `card_frame` (v2), `crown` (v2), `confetti_01` (v2), `confetti_02` (v2), `confetti_03` (v2), `confetti_04` (v2), `confetti_05` (v2), `confetti_06` (v2), `sparkle` (v2)
 
 ## Asset specs
 
@@ -134,7 +134,7 @@ Approved and locked: chest-up portraits on rounded-square color placards, same s
 - **Background:** OPAQUE (no transparency)
 - **Used in:** Host screen: all gameplay, reveal and score screens
 - **What it is:** Calmer gameplay backdrop.
-- **Status:** final (v2)
+- **Status:** final (v3)
 - **Original brief (history; the approved file wins):** TV gameplay background, 16:9, calmer than the lobby. Mostly flat dark Ink (#1B1530) to Grape (#4B2A86) vertical gradient, very soft wide sunburst rays at low contrast, a faint halftone dot texture, and a thin row of tiny Sunny marquee-bulb dots along the top and bottom edges. Low contrast everywhere so big Cream text and cards read clearly on top. No characters, NO text. Fully opaque.
 
 #### `bg_phone`: phone.png

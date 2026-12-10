@@ -62,7 +62,7 @@
       "category": "backgrounds",
       "usedIn": "Host screen: all gameplay, reveal and score screens",
       "status": "final",
-      "version": 2,
+      "version": 3,
       "description": "Calmer gameplay backdrop.",
       "prompt": "TV gameplay background, 16:9, calmer than the lobby. Mostly flat dark Ink (#1B1530) to Grape (#4B2A86) vertical gradient, very soft wide sunburst rays at low contrast, a faint halftone dot texture, and a thin row of tiny Sunny marquee-bulb dots along the top and bottom edges. Low contrast everywhere so big Cream text and cards read clearly on top. No characters, NO text. Fully opaque."
     },
