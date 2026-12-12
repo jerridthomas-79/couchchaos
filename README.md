@@ -7,7 +7,7 @@ An original, family-friendly party game for game night. The TV (or any big scree
 ## How a game goes
 
 1. **Lobby.** The TV shows a 4-letter room code and a QR code. Each player enters a name and picks one of 8 characters. The first player to join is the **VIP** (crown) and taps **Everybody's in → Start** once 3+ players are in.
-2. **Three rounds**, one of each mini-game in a random order. Each round: title card → play → reveal → scores.
+2. **Four rounds:** all three mini-games once in a random order, then a bonus round of Hot Take Meter or Fake Out. No game repeats until every game has been played, and never twice in a row. Each round: title card → play → reveal → scores.
 3. **Finale.** Podium for the top 3, confetti, fanfare. The VIP can **Play again** (same room, same players, scores reset) or go **Back to lobby**.
 
 ### The mini-games

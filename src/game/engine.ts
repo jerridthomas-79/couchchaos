@@ -36,6 +36,28 @@ const TIMING = {
  * Host-authoritative game state machine:
  *   intro → (play → reveal) × items → scores → next round … → finale
  */
+/** Rounds in a normal game. */
+export const ROUNDS = 4;
+/** Long mini-games go last when a new cycle starts, so extra rounds use the quick ones first. */
+const LONG_GAMES: MiniGameId[] = ['doodledash'];
+
+/**
+ * Plan `total` rounds in cycles: every mini-game plays once before any game repeats, and the
+ * same game never plays twice in a row. With 3 games and 4 rounds: all three, then one quick
+ * game (Hot Take or Fake Out) as round 4.
+ */
+export function planRounds(games: MiniGameId[], total: number, rand: () => number): MiniGameId[] {
+  const rounds: MiniGameId[] = [];
+  while (rounds.length < total && games.length) {
+    const cycle = rounds.length
+      ? [...shuffle(games.filter((g) => !LONG_GAMES.includes(g)), rand), ...shuffle(games.filter((g) => LONG_GAMES.includes(g)), rand)]
+      : shuffle(games, rand);
+    if (cycle.length > 1 && cycle[0] === rounds[rounds.length - 1]) [cycle[0], cycle[1]] = [cycle[1], cycle[0]];
+    rounds.push(...cycle);
+  }
+  return rounds.slice(0, total);
+}
+
 export class GameEngine {
   private game: GameState | null = null;
   private mg: MiniGameHost | null = null;
@@ -58,7 +80,7 @@ export class GameEngine {
     // `?only=fakeout` (or a comma list) plays just those mini-games: handy for testing one game.
     const only = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('only')?.split(',') : undefined;
     const pick = readyGames().filter((id) => !only || only.includes(id));
-    const rounds = shuffle(pick.length ? pick : readyGames(), Math.random);
+    const rounds = only && pick.length ? shuffle(pick, Math.random) : planRounds(readyGames(), ROUNDS, Math.random);
     const players = this.host.players().map((p) => ({ ...p, score: 0 }));
     this.game = {
       rounds,
