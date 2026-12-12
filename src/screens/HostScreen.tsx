@@ -11,6 +11,7 @@ import { MAX_PLAYERS, MIN_PLAYERS, type PlayerPublic } from '../net/protocol';
 import { displayJoinUrl, joinUrl, onLocalhost } from '../lib/joinUrl';
 import { devToolsEnabled } from '../lib/dev';
 import { HostGame } from '../game/views/HostGame';
+import { MAX_ROUNDS, MIN_ROUNDS } from '../game/engine';
 import { useHostSfx } from '../host/useHostSfx';
 import { sfx } from '../lib/sfx';
 
@@ -164,6 +165,14 @@ function Settings({ ctl }: { ctl: HostController }) {
           {(['normal', 'relaxed'] as const).map((t) => (
             <button class={settings.timer === t ? 'on' : ''} onClick={() => ctl.updateSettings({ timer: t })} key={t}>{t}</button>
           ))}
+        </div>
+      </div>
+      <div class="set-row">
+        <span>Rounds</span>
+        <div class="seg">
+          <button onClick={() => ctl.updateSettings({ rounds: settings.rounds - 1 })} disabled={settings.rounds <= MIN_ROUNDS} aria-label="Fewer rounds">−</button>
+          <span class="set-num">{settings.rounds}</span>
+          <button onClick={() => ctl.updateSettings({ rounds: settings.rounds + 1 })} disabled={settings.rounds >= MAX_ROUNDS} aria-label="More rounds">+</button>
         </div>
       </div>
       <label class="set-row">

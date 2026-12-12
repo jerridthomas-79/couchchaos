@@ -1,3 +1,4 @@
+import { UsedPrompts } from '../../lib/usedPrompts';
 import prompts from '../../content/hottake.json';
 import type { MiniGameContext, MiniGameHost } from '../miniGame';
 import { shuffle } from '../miniGame';
@@ -16,8 +17,8 @@ interface Prompt {
 }
 const ALL: Prompt[] = prompts.prompts;
 
-// Prompts already used this session, so "Play again" doesn't repeat them.
-const used = new Set<string>();
+// Prompts already used on this TV (kept across reloads), so new games don't repeat them.
+const used = new UsedPrompts('couchchaos.used.hottake');
 
 /** Pure scoring, exported for tests. */
 export function scoreHotTake(answer: number, guesses: Map<string, number>, spotlightId: string) {

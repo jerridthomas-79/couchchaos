@@ -1,5 +1,6 @@
 import type { InputMsg, PlayerPublic, RoomSettings } from '../net/protocol';
 import { readyGames } from './catalog';
+import { devToolsEnabled } from '../lib/dev';
 import { shuffle, type MiniGameContext, type MiniGameHost } from './miniGame';
 import type { GameState, GameStep, MiniGameId } from './types';
 import { HotTakeHost } from './hottake/host';
@@ -36,23 +37,35 @@ const TIMING = {
  * Host-authoritative game state machine:
  *   intro → (play → reveal) × items → scores → next round … → finale
  */
-/** Rounds in a normal game. */
-export const ROUNDS = 4;
+/** Rounds in a normal game (the host can pick another number in the lobby). */
+export const DEFAULT_ROUNDS = 4;
+export const MIN_ROUNDS = 1;
+export const MAX_ROUNDS = 10;
 /** Long mini-games go last when a new cycle starts, so extra rounds use the quick ones first. */
 const LONG_GAMES: MiniGameId[] = ['doodledash'];
+/** Never open a game with these: the first round should be a quick warm-up. */
+const NOT_FIRST: MiniGameId[] = ['doodledash'];
+
+export const clampRounds = (n: unknown) =>
+  Math.min(MAX_ROUNDS, Math.max(MIN_ROUNDS, Math.round(Number(n)) || DEFAULT_ROUNDS));
 
 /**
- * Plan `total` rounds in cycles: every mini-game plays once before any game repeats, and the
- * same game never plays twice in a row. With 3 games and 4 rounds: all three, then one quick
- * game (Hot Take or Fake Out) as round 4.
+ * Plan `total` rounds in cycles: every mini-game plays once (in a random order) before any game
+ * repeats, the same game never plays twice in a row, and the first round is never Doodle Dash.
  */
 export function planRounds(games: MiniGameId[], total: number, rand: () => number): MiniGameId[] {
   const rounds: MiniGameId[] = [];
   while (rounds.length < total && games.length) {
-    const cycle = rounds.length
-      ? [...shuffle(games.filter((g) => !LONG_GAMES.includes(g)), rand), ...shuffle(games.filter((g) => LONG_GAMES.includes(g)), rand)]
-      : shuffle(games, rand);
-    if (cycle.length > 1 && cycle[0] === rounds[rounds.length - 1]) [cycle[0], cycle[1]] = [cycle[1], cycle[0]];
+    let cycle: MiniGameId[];
+    if (!rounds.length) {
+      // Random opener from the quick games, then the rest of the cycle in a random order.
+      const openers = games.filter((g) => !NOT_FIRST.includes(g));
+      const first = openers.length ? openers[Math.floor(rand() * openers.length)] : games[0];
+      cycle = [first, ...shuffle(games.filter((g) => g !== first), rand)];
+    } else {
+      cycle = [...shuffle(games.filter((g) => !LONG_GAMES.includes(g)), rand), ...shuffle(games.filter((g) => LONG_GAMES.includes(g)), rand)];
+      if (cycle.length > 1 && cycle[0] === rounds[rounds.length - 1]) [cycle[0], cycle[1]] = [cycle[1], cycle[0]];
+    }
     rounds.push(...cycle);
   }
   return rounds.slice(0, total);
@@ -78,9 +91,11 @@ export class GameEngine {
   start() {
     this.clearTimers();
     // `?only=fakeout` (or a comma list) plays just those mini-games: handy for testing one game.
-    const only = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('only')?.split(',') : undefined;
+    // Dev tools only, so a leftover test link can't lock a real party into one game.
+    const only = typeof location !== 'undefined' && devToolsEnabled() ? new URLSearchParams(location.search).get('only')?.split(',') : undefined;
     const pick = readyGames().filter((id) => !only || only.includes(id));
-    const rounds = only && pick.length ? shuffle(pick, Math.random) : planRounds(readyGames(), ROUNDS, Math.random);
+    const total = clampRounds(this.host.settings().rounds);
+    const rounds = only && pick.length ? planRounds(pick, total, Math.random) : planRounds(readyGames(), total, Math.random);
     const players = this.host.players().map((p) => ({ ...p, score: 0 }));
     this.game = {
       rounds,

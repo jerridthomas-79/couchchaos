@@ -2,9 +2,9 @@ import { openRoom, type ConnStatus, type Transport } from '../net';
 import {
   MAX_PLAYERS, MIN_PLAYERS, PROTOCOL_VERSION, SEAT_HOLD_MS,
   type HelloMsg, type JoinError, type JoinMsg, type LeaveMsg, type PlayerPublic, type PresenceMeta,
-  type InputMsg, type RoomSettings, type RoomState, type StartMsg, type VipMsg,
+  type InputMsg, type RoomSettings, type RoomState, type RoundsMsg, type StartMsg, type VipMsg,
 } from '../net/protocol';
-import { GameEngine } from '../game/engine';
+import { DEFAULT_ROUNDS, GameEngine, clampRounds } from '../game/engine';
 import type { GameState } from '../game/types';
 import { AVATARS } from '../content/avatars';
 import { checkName } from '../lib/nameFilter';
@@ -13,7 +13,7 @@ import { randomId } from '../lib/ids';
 import { Store } from '../lib/store';
 import { loadHostSettings, saveHostSettings } from '../lib/storage';
 
-export const DEFAULT_SETTINGS: RoomSettings = { kidMode: true, timer: 'normal', sfxVolume: 0.7 };
+export const DEFAULT_SETTINGS: RoomSettings = { kidMode: true, timer: 'normal', sfxVolume: 0.7, rounds: DEFAULT_ROUNDS };
 
 export interface HostView {
   status: 'opening' | 'open' | 'error';
@@ -41,7 +41,8 @@ export class HostController {
   readonly engine: GameEngine;
 
   constructor() {
-    const settings = { ...DEFAULT_SETTINGS, ...(loadHostSettings<Partial<RoomSettings>>() ?? {}) };
+    // Rounds always start at the default for a new room; the other settings stick between visits.
+    const settings = { ...DEFAULT_SETTINGS, ...(loadHostSettings<Partial<RoomSettings>>() ?? {}), rounds: DEFAULT_ROUNDS };
     this.view = new Store<HostView>({
       status: 'opening',
       conn: 'connecting',
@@ -100,6 +101,7 @@ export class HostController {
       t.on('leave', (m) => this.onLeave(m)),
       t.on('input', (m) => this.onInput(m)),
       t.on('vip', (m) => this.onVip(m)),
+      t.on('rounds', (m) => this.onRounds(m)),
       t.onPresence((list) => this.onPresence(list)),
     );
   }
@@ -165,6 +167,11 @@ export class HostController {
     else this.backToLobby();
   }
 
+  private onRounds({ playerId, rounds }: RoundsMsg) {
+    if (!this.player(playerId)?.vip || this.room.phase !== 'lobby') return;
+    this.updateSettings({ rounds });
+  }
+
   /** Called by the engine with each new game snapshot. */
   private commitGame(game: GameState | null, players?: PlayerPublic[]) {
     this.setRoom({ ...this.room, game, players: players ?? this.room.players });
@@ -221,7 +228,9 @@ export class HostController {
 
   updateSettings(patch: Partial<RoomSettings>) {
     const settings = { ...this.room.settings, ...patch };
-    saveHostSettings(settings);
+    settings.rounds = clampRounds(settings.rounds);
+    const { rounds: _rounds, ...keep } = settings;
+    saveHostSettings(keep);
     this.setRoom({ ...this.room, settings });
     this.broadcast();
   }

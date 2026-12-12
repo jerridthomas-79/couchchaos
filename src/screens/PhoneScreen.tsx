@@ -7,6 +7,7 @@ import { useStore } from '../lib/store';
 import { NAME_MAX, cleanName } from '../lib/nameFilter';
 import { canConnect, netMode } from '../net';
 import { MIN_PLAYERS } from '../net/protocol';
+import { DEFAULT_ROUNDS, MAX_ROUNDS, MIN_ROUNDS } from '../game/engine';
 import { PhoneGame } from '../game/views/PhoneGame';
 import { devToolsEnabled } from '../lib/dev';
 
@@ -159,6 +160,7 @@ function Seated({ ctl }: { ctl: PhoneController }) {
       {me.vip ? (
         <>
           <p class="ph-note">You’re the VIP! Start when everyone’s in.</p>
+          <RoundsPicker ctl={ctl} />
           <button class="btn btn-big" disabled={count < MIN_PLAYERS} onClick={() => ctl.start()}>
             {count < MIN_PLAYERS ? `Need ${MIN_PLAYERS - count} more player${MIN_PLAYERS - count === 1 ? '' : 's'}` : `Everybody’s in → Start`}
           </button>
@@ -169,6 +171,22 @@ function Seated({ ctl }: { ctl: PhoneController }) {
       )}
 
       <button class="ph-leave" onClick={() => confirm('Leave this game?') && ctl.leave()}>Leave game</button>
+    </div>
+  );
+}
+
+/** VIP: how many rounds to play (default 4). The TV owns the number; we just ask it to change. */
+function RoundsPicker({ ctl }: { ctl: PhoneController }) {
+  const v = useStore(ctl.view);
+  const rounds = v.room?.settings.rounds ?? DEFAULT_ROUNDS;
+  return (
+    <div class="ph-rounds">
+      <span class="ph-label">Rounds</span>
+      <div class="ht-slider-row">
+        <button class="ht-step" onClick={() => ctl.setRounds(rounds - 1)} disabled={rounds <= MIN_ROUNDS} aria-label="Fewer rounds">−</button>
+        <div class="ph-rounds-num" aria-live="polite">{rounds}</div>
+        <button class="ht-step" onClick={() => ctl.setRounds(rounds + 1)} disabled={rounds >= MAX_ROUNDS} aria-label="More rounds">+</button>
+      </div>
     </div>
   );
 }

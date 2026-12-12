@@ -7,7 +7,7 @@ An original, family-friendly party game for game night. The TV (or any big scree
 ## How a game goes
 
 1. **Lobby.** The TV shows a 4-letter room code and a QR code. Each player enters a name and picks one of 8 characters. The first player to join is the **VIP** (crown) and taps **Everybody's in → Start** once 3+ players are in.
-2. **Four rounds:** all three mini-games once in a random order, then a bonus round of Hot Take Meter or Fake Out. No game repeats until every game has been played, and never twice in a row. Each round: title card → play → reveal → scores.
+2. **Four rounds by default** (the VIP can pick 1–10 on their phone in the lobby; the TV's settings bar has the same control). The first round is a random quick game (never Doodle Dash), no game repeats until every game has been played, and never twice in a row. Each round: title card → play → reveal → scores.
 3. **Finale.** Podium for the top 3, confetti, fanfare. The VIP can **Play again** (same room, same players, scores reset) or go **Back to lobby**.
 
 ### The mini-games
@@ -21,6 +21,8 @@ An original, family-friendly party game for game night. The TV (or any big scree
 ### TV settings (lobby)
 
 - **Kid Mode** (on by default): only the easier, kid-safe prompts and facts.
+- **No repeats:** the TV remembers which prompts it has used (even across reloads) and only reuses them once the whole pool has been played.
+- **Phones stay at 1:1 zoom:** pinch and double-tap zoom are blocked on the phone screens.
 - **Timer:** Normal or Relaxed (about 1.5× longer to answer).
 - **Sound:** volume of the sound effects. Browsers block sound until the page is clicked once; the TV shows a hint until you do.
 
@@ -61,7 +63,7 @@ URL flags on the **TV** page:
 |---|---|
 | `?dev=1` | **+ Bot / + 3 Bots** buttons in the lobby (always on in `npm run dev`). Bots answer, draw squiggles and vote. |
 | `?fast=1` | Timers at about ⅓ speed |
-| `?only=fakeout` | Play only these mini-games (`hottake`, `fakeout`, `doodledash`, comma-separated) |
+| `?only=fakeout` | (Needs `?dev=1` outside `npm run dev`.) Play only these mini-games (`hottake`, `fakeout`, `doodledash`, comma-separated) |
 | `?net=local` | **Offline mode:** no server. Put it on every tab; tabs in the same browser talk to each other. One tab is the TV (`/?net=local#/host`), the others are phones (`/?net=local#/`). |
 
 Example: `http://localhost:5173/?net=local&dev=1&fast=1#/host`

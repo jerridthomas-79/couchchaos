@@ -1,3 +1,4 @@
+import { UsedPrompts } from '../../lib/usedPrompts';
 import content from '../../content/doodledash.json';
 import type { MiniGameContext, MiniGameHost } from '../miniGame';
 import { shuffle } from '../miniGame';
@@ -15,7 +16,7 @@ interface Prompt {
   text: string;
 }
 const ALL: Prompt[] = content.prompts;
-const used = new Set<string>();
+const used = new UsedPrompts('couchchaos.used.doodledash');
 
 /**
  * Drawings live only on the host (they're too big to rebroadcast with every state update).

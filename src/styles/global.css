@@ -2055,3 +2055,34 @@ body[data-route='assets'] {
   flex-wrap: wrap;
   gap: 8px;
 }
+
+/* ---------- rounds picker (VIP phone + TV settings) ---------- */
+.ph-rounds {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.ph-rounds .ht-slider-row {
+  gap: 18px;
+}
+.ph-rounds-num {
+  font: 800 2.6rem/1 var(--font-head);
+  min-width: 1.6em;
+  text-align: center;
+  color: var(--sunny);
+  text-shadow: 0 3px 0 var(--ink);
+}
+.ht-step:disabled {
+  opacity: 0.4;
+}
+.settings .seg button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.set-num {
+  display: inline-flex;
+  align-items: center;
+  min-width: 1.6em;
+  justify-content: center;
+}

@@ -183,6 +183,11 @@ export class PhoneController {
     this.t?.send('start', { playerId: this.v.playerId });
   }
 
+  /** VIP only: how many rounds the next game plays. */
+  setRounds(rounds: number) {
+    this.t?.send('rounds', { playerId: this.v.playerId, rounds });
+  }
+
   leave() {
     this.t?.send('leave', { playerId: this.v.playerId });
     clearSeat();

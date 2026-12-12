@@ -24,6 +24,7 @@ export interface RoomSettings {
   kidMode: boolean;
   timer: 'normal' | 'relaxed';
   sfxVolume: number; // 0..1
+  rounds: number; // rounds per game (default 4)
 }
 
 /** The snapshot the host broadcasts. Phones render purely from this. */
@@ -45,6 +46,8 @@ export interface LeaveMsg { playerId: string }
 /** A player's answer for the current item. Re-sent until the host shows it as locked. */
 export interface InputMsg { playerId: string; game: MiniGameId; item: number; data: unknown; auto?: boolean }
 export interface VipMsg { playerId: string; action: 'play_again' | 'lobby' }
+/** VIP changes how many rounds the next game plays (lobby only). */
+export interface RoundsMsg { playerId: string; rounds: number }
 
 // ---- host → phone(s) ----
 export type JoinError = 'name_taken' | 'avatar_taken' | 'room_full' | 'in_progress' | 'bad_name';
@@ -58,6 +61,7 @@ export interface EventMap {
   leave: LeaveMsg;
   input: InputMsg;
   vip: VipMsg;
+  rounds: RoundsMsg;
   state: RoomState;
   join_result: JoinResultMsg;
   room_closed: RoomClosedMsg;

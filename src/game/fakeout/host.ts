@@ -1,3 +1,4 @@
+import { UsedPrompts } from '../../lib/usedPrompts';
 import content from '../../content/fakeout.json';
 import type { MiniGameContext, MiniGameHost } from '../miniGame';
 import { shuffle } from '../miniGame';
@@ -16,7 +17,7 @@ interface Fact {
   lies: string[];
 }
 const ALL: Fact[] = content.facts;
-const used = new Set<string>();
+const used = new UsedPrompts('couchchaos.used.fakeout');
 
 export class FakeOutHost implements MiniGameHost {
   readonly id = 'fakeout' as const;

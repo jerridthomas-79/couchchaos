@@ -1,5 +1,8 @@
 import { useEffect } from 'preact/hooks';
-import { useRoute } from './router';
+import { parseRoute, useRoute } from './router';
+import { installZoomLock } from './lib/zoomLock';
+
+installZoomLock(() => parseRoute() === 'phone');
 import { HostScreen } from './screens/HostScreen';
 import { PhoneScreen } from './screens/PhoneScreen';
 import { AssetPreview } from './screens/AssetPreview';
